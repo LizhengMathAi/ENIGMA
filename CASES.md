@@ -2,7 +2,7 @@
 
 Choose a configuration, then open E for the eager baseline, C for the compiled baseline or R for the compiled rewrite. Bold rows are the nine examples in Figure 17. A capacity failure leaves the corresponding speed ratio undefined. See the [matrix](matrix.csv) for absolute timings, memory, reference precision and trainable-weight errors.
 
-## A · P1 · Qwen3-8B
+## Qwen3-8B
 
 | Case | Input | Batch | Programs | E / R | C / R |
 |---|---|---:|---|---:|---:|
@@ -18,7 +18,7 @@ Choose a configuration, then open E for the eager baseline, C for the compiled b
 | [qwen3-lora-D](cases/qwen3-lora-D/) | 2,477 → 2,477 tokens per update | 16 | [E](cases/qwen3-lora-D/baseline_eager.py) · [C](cases/qwen3-lora-D/baseline_compiled.py) · [R](cases/qwen3-lora-D/compiled_rewrite.py) | 3.278× | 3.374× |
 | **[qwen3-lora-M](cases/qwen3-lora-M/)** | 13,058 → 18,677 tokens per update | 16 | [E](cases/qwen3-lora-M/baseline_eager.py) · [C](cases/qwen3-lora-M/baseline_compiled.py) · [R](cases/qwen3-lora-M/compiled_rewrite.py) | 1.315× | 1.298× |
 
-## B · P3 · DINOv2-B/14
+## DINOv2-B/14
 
 | Case | Input | Batch | Programs | E / R | C / R |
 |---|---|---:|---|---:|---:|
@@ -33,14 +33,14 @@ Choose a configuration, then open E for the eager baseline, C for the compiled b
 | **[dinov2-mixed-2048](cases/dinov2-mixed-2048/)** | 2048² | 2 | [E](cases/dinov2-mixed-2048/baseline_eager.py) · [C](cases/dinov2-mixed-2048/baseline_compiled.py) · [R](cases/dinov2-mixed-2048/compiled_rewrite.py) | 4.350× | 4.279× |
 | [dinov2-mixed-2560](cases/dinov2-mixed-2560/) | 2560² | 2 | [E](cases/dinov2-mixed-2560/baseline_eager.py) · [C](cases/dinov2-mixed-2560/baseline_compiled.py) · [R](cases/dinov2-mixed-2560/compiled_rewrite.py) | 4.712× | 4.719× |
 
-## C · P4 · SAM 3
+## SAM 3
 
 | Case | Input | Batch | Programs | E / R | C / R |
 |---|---|---:|---|---:|---:|
 | **[sam3-masks](cases/sam3-masks/)** | 1008², two prompts | 1 | [E](cases/sam3-masks/baseline_eager.py) · [C](cases/sam3-masks/baseline_compiled.py) · [R](cases/sam3-masks/compiled_rewrite.py) | 2.018× | 1.896× |
 | **[sam3-boxes](cases/sam3-boxes/)** | 1008² | 1 | [E](cases/sam3-boxes/baseline_eager.py) · [C](cases/sam3-boxes/baseline_compiled.py) · [R](cases/sam3-boxes/compiled_rewrite.py) | 1.632× | 1.595× |
 
-## D · P0 · Wan2.1-1.3B
+## Wan2.1-1.3B
 
 | Case | Input | Batch | Programs | E / R | C / R |
 |---|---|---:|---|---:|---:|
@@ -55,7 +55,7 @@ Choose a configuration, then open E for the eager baseline, C for the compiled b
 | [wan-49f-b12](cases/wan-49f-b12/) | 49 × 480 × 832 | 12 | [E](cases/wan-49f-b12/baseline_eager.py) · [C](cases/wan-49f-b12/baseline_compiled.py) · [R](cases/wan-49f-b12/compiled_rewrite.py) | OOM | OOM |
 | [wan-49f-b17](cases/wan-49f-b17/) | 49 × 480 × 832 | 17 | [E](cases/wan-49f-b17/baseline_eager.py) · [C](cases/wan-49f-b17/baseline_compiled.py) · [R](cases/wan-49f-b17/compiled_rewrite.py) | OOM | OOM |
 
-## E · P2 · SmolVLA
+## SmolVLA
 
 | Case | Input | Batch | Programs | E / R | C / R |
 |---|---|---:|---|---:|---:|
@@ -72,9 +72,9 @@ Choose a configuration, then open E for the eager baseline, C for the compiled b
 | [smolvla-b128](cases/smolvla-b128/) | 3 × 256² → 512² | 128 | [E](cases/smolvla-b128/baseline_eager.py) · [C](cases/smolvla-b128/baseline_compiled.py) · [R](cases/smolvla-b128/compiled_rewrite.py) | 1.959× | 1.804× |
 | **[smolvla-b144](cases/smolvla-b144/)** | 3 × 256² → 512² | 144 | [E](cases/smolvla-b144/baseline_eager.py) · [C](cases/smolvla-b144/baseline_compiled.py) · [R](cases/smolvla-b144/compiled_rewrite.py) | 1.946× | 1.789× |
 
-## F · P5 · DiT
+## DiT
 
-DiT uses matched compiled runs with early release. E and weight errors are historical. A dash omits the cross-run E / R ratio. See [the paired measurements](results/dit-main.csv).
+C and R share a timing session. E was measured separately. A dash omits the cross-run E / R ratio. See [the paired measurements](results/dit-main.csv).
 
 | Case | Input | Batch | Programs | E / R | C / R |
 |---|---|---:|---|---:|---:|

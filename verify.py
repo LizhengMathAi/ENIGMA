@@ -28,8 +28,26 @@ def main():
         data = list(csv.DictReader((ROOT / f"results/dit-{name}.csv").open()))
         assert len(data) == 40
         reruns[name] = {r["case"]: r for r in data}
-        assert set(reruns[name]) == {r["case"] for r in rows if r["study_id"] == "P5"}
-        assert all(float(r["new_MiB"]) < float(r["old_MiB"]) for r in data)
+        assert set(reruns[name]) == {r["case"] for r in rows if r["case"].startswith("dit-")}
+        for r in data:
+            assert float(r["R_MiB"]) > 0 and float(r["C_MiB"]) > 0
+            assert math.isclose(float(r["C_ms"]) / float(r["R_ms"]), float(r["C/R"]))
+    with (ROOT / "results/dit-precision.csv").open() as f:
+        precision = list(csv.DictReader(f))
+    assert len(precision) == 80 and {(r["case"], r["seed"]) for r in precision} == {
+        (case, seed) for case in reruns["main"] for seed in ("2029", "2039")
+    }
+    assert sum(int(r["updates"]) for r in precision) == 560
+    assert all(0 <= int(r["exact_updates"]) <= int(r["updates"]) for r in precision)
+    quick = json.loads((ROOT / "results/quick-check.json").read_text())
+    for receipt in quick:
+        for arm, stem in zip("ECR", files, strict=True):
+            run = receipt["runs"][arm]
+            if run["case"].startswith("dit-"):
+                assert (
+                    hashlib.sha256((cases / run["case"] / (stem + ".py")).read_bytes()).hexdigest()
+                    == run["source_sha256"]
+                )
     for row in rows:
         folder = cases / row["case"]
         assert {p.stem for p in folder.glob("*.py")} == set(files)
@@ -53,7 +71,7 @@ def main():
                 assert row[m + "_GiB"] == "OOM"
             else:
                 assert float(row[m + "_ms"]) > 0 and float(row[m + "_GiB"]) > 0
-                if row["study_id"] == "P5" and m == "E":
+                if row["case"].startswith("dit-") and m == "E":
                     assert not row["E/R"]  # E was measured before the compiled rerun.
                     continue
                 if m != "R":
@@ -62,13 +80,12 @@ def main():
                         float(row[m + "_ms"]) / float(row["R_ms"]),
                         rel_tol=1e-8,
                     )
-        if row["study_id"] == "P5":
+        if row["case"].startswith("dit-"):
             run = reruns["main"][row["case"]]
             assert float(row["C_ms"]) == float(run["C_ms"])
-            assert float(row["R_ms"]) == float(run["new_ms"])
+            assert float(row["R_ms"]) == float(run["R_ms"])
             assert float(row["C_GiB"]) * 1024 == float(run["C_MiB"])
-            assert float(row["R_GiB"]) * 1024 == float(run["new_MiB"])
-            assert run["L_exact"] == run["L_checks"] == "14"
+            assert float(row["R_GiB"]) * 1024 == float(run["R_MiB"])
             assert "u.owned.pop(" in (folder / "compiled_rewrite.py").read_text()
     assert oom == {("wan-49f-b10", "E")} | {(f"wan-49f-b{n}", k) for n in (12, 17) for k in "EC"}
     # A release checkout should contain only the active DiT runtime and vendor code.

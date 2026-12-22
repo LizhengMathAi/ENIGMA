@@ -1,24 +1,4 @@
 {
-  "dit-S-bf16-256-2": {
-    "archived": {
-      "parameters": 32865056,
-      "steps": 7,
-      "trajectories": 1,
-      "reference": "64",
-      "E": 1.9270165506702826e-06,
-      "C": 1.925480454892149e-06,
-      "R": 1.925643136437447e-06
-    },
-    "fresh": {
-      "parameters": 32865056,
-      "steps": 7,
-      "trajectories": 1,
-      "reference": "64",
-      "E": 1.9270165506702826e-06,
-      "C": 1.925480454892149e-06,
-      "R": 1.925643136437447e-06
-    }
-  },
   "dino-1024/Strict": {
     "archived": {
       "parameters": 116886,

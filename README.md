@@ -33,7 +33,7 @@ Use a new output directory per process. Omit `--quick` to run the longer protoco
 
 ## Nine featured comparisons
 
-The speed ratio divides compiled baseline time by compiled rewrite time. These are archived short trajectories on the same GPU model. The [full matrix](matrix.csv) includes 85 configurations, 250 completed timing and memory pairs, five capacity failures, and 255 final trainable-weight RMSE measurements. See [the numerical references](results/px-reference-errors.csv) and the [quick validation results](VALIDATION.md) for separate evidence.
+The speed ratio divides compiled baseline time by compiled rewrite time. All timings cover short training trajectories on the same GPU model. The [full matrix](matrix.csv) includes 85 configurations, 250 completed timing and memory pairs, five capacity failures, and 255 final trainable-weight RMSE measurements. See [the numerical references](results/px-reference-errors.csv) and the [quick validation results](VALIDATION.md) for separate evidence.
 
 | Model and update | Workload | C / R |
 |---|---|---:|
@@ -47,10 +47,10 @@ The speed ratio divides compiled baseline time by compiled rewrite time. These a
 | [SmolVLA](cases/smolvla-b144/) | 144 × 3 views | 1.789× |
 | [DiT-XL/2 BF16](cases/dit-XL-bf16-256-b2/) | 2 × 256² | 1.558× |
 
-## DiT memory update
+## DiT
 
-The revised DiT programs release factors after their final consumer on the same CUDA stream. Across [40 matched comparisons](results/dit-main.csv), every peak fell relative to the previous rewrite. The median saving was **11.98%** and the median ratio of old to new step time was **1.0007×**. For XL/2 BF16 at 256², batch two, the compiled baseline took 84.76 ms and used 12.62 GiB. The rewrite took **54.40 ms** and used **12.04 GiB**.
+The rewrite releases each factor after its final consumer has been queued on the same CUDA stream. Across [40 configurations](results/dit-main.csv), the median speedup over the compiled baseline was **1.146×**. Peak allocation fell in **23 of 40** configurations. On XL/2 BF16 at 256² with batch two, step time fell from 84.76 to **54.40 ms** and peak allocation from 12.62 to **12.04 GiB**.
 
-The [deterministic measurements](results/dit-deterministic.csv) use a separate protocol. The two rewrites matched byte for byte in 560/560 checked updates. The compiled baseline differed in every update. DiT eager timings and reference errors come from the original runs. The matrix leaves DiT E/R blank because the two timings come from different runs.
+The [validation report](VALIDATION.md) gives the FP64 weight errors, the [paired state checks](results/dit-precision.csv) and the [deterministic timings](results/dit-deterministic.csv). The two compiled programs differ in floating-point arithmetic. DiT E was timed separately, so its E/R cell is empty.
 
 **Initialization matters.** The published DiT measurements start from seeded random weights. The other families use official model weights with the training state described in the guide. [Upstream DiT](https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/download.py) provides official checkpoints only for XL/2 at 256 and 512. For S/2, B/2 and L/2, an official request prints a notice and records the seeded random fallback. A matching original-format state dictionary can also be supplied.
