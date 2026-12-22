@@ -17,17 +17,17 @@ Measure one training update on a single NVIDIA RTX A6000. Each model page includ
 
 **E** runs the eager baseline, **C** compiles the baseline and **R** compiles the rewritten update. Speedup is C time divided by R time. Peak memory measures GPU allocations during the timed window.
 
-| Model | Update | Input | Batch | C → R (ms) | Speedup | C → R (GiB) |
+| Model | Update | Input | Batch | E → C → R (ms) | Speedup | E → C → R (GiB) |
 |---|---|---|---:|---:|---:|---:|
-| [Qwen3-8B](results/qwen3-8b/README.md) | Full | 22,140 → 29,037 tokens per update | 16 | 31,898.99 → 16,207.31 | **1.968×** | 45.213 → 45.738 |
-| [Qwen3-8B](results/qwen3-8b/README.md) | LoRA | 13,058 → 18,677 tokens per update | 16 | 22,947.06 → 17,684.37 | **1.298×** | 18.921 → 18.963 |
-| [DINOv2-B/14](results/dinov2/README.md) | Head strict | 2048² | 2 | 5,606.97 → 2,508.17 | **2.235×** | 14.823 → 2.492 |
-| [DINOv2-B/14](results/dinov2/README.md) | Head mixed | 2048² | 2 | 5,606.97 → 1,310.42 | **4.279×** | 14.823 → 2.121 |
-| [SAM 3](results/sam3/README.md) | Full masks | 1008², two prompts | 1 | 1,008.31 → 531.89 | **1.896×** | 15.717 → 15.538 |
-| [SAM 3](results/sam3/README.md) | Full boxes | 1008² | 1 | 875.90 → 549.31 | **1.595×** | 15.094 → 14.717 |
-| [Wan2.1-1.3B](results/wan/README.md) | Full | 49 × 480 × 832 | 2 | 19,987.10 → 12,344.22 | **1.619×** | 15.676 → 6.372 |
-| [SmolVLA](results/smolvla/README.md) | Expert and projections | 3 × 256² → 512² | 144 | 2,501.54 → 1,398.03 | **1.789×** | 41.838 → 11.267 |
-| [DiT-XL/2](results/dit/README.md) | Full BF16 | 256² | 2 | 84.76 → 54.40 | **1.558×** | 12.623 → 12.037 |
+| [Qwen3-8B](results/qwen3-8b/README.md) | Full | 22,140 → 29,037 tokens per update | 16 | 31,477.63 → 31,898.99 → 16,207.31 | **1.968×** | 45.213 → 45.213 → 45.738 |
+| [Qwen3-8B](results/qwen3-8b/README.md) | LoRA | 13,058 → 18,677 tokens per update | 16 | 23,257.94 → 22,947.06 → 17,684.37 | **1.298×** | 18.921 → 18.921 → 18.963 |
+| [DINOv2-B/14](results/dinov2/README.md) | Head strict | 2048² | 2 | 5,699.96 → 5,606.97 → 2,508.17 | **2.235×** | 14.823 → 14.823 → 2.492 |
+| [DINOv2-B/14](results/dinov2/README.md) | Head mixed | 2048² | 2 | 5,699.96 → 5,606.97 → 1,310.42 | **4.279×** | 14.823 → 14.823 → 2.121 |
+| [SAM 3](results/sam3/README.md) | Full masks | 1008², two prompts | 1 | 1,073.49 → 1,008.31 → 531.89 | **1.896×** | 16.296 → 15.717 → 15.538 |
+| [SAM 3](results/sam3/README.md) | Full boxes | 1008² | 1 | 896.25 → 875.90 → 549.31 | **1.595×** | 15.672 → 15.094 → 14.717 |
+| [Wan2.1-1.3B](results/wan/README.md) | Full | 49 × 480 × 832 | 2 | 24,106.75 → 19,987.10 → 12,344.22 | **1.619×** | 17.325 → 15.676 → 6.372 |
+| [SmolVLA](results/smolvla/README.md) | Expert and projections | 3 × 256² → 512² | 144 | 2,720.16 → 2,501.54 → 1,398.03 | **1.789×** | 41.838 → 41.838 → 11.267 |
+| [DiT-XL/2](results/dit/README.md) | Full BF16 | 256² | 2 | 94.92 → 84.76 → 54.40 | **1.558×** | 12.612 → 12.623 → 12.037 |
 
 ## Reproduce a result
 
