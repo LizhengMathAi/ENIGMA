@@ -41,7 +41,10 @@ with torch.cuda.stream(torch.cuda.Stream()):
     def update(sample):
         for dst, x in zip(u.inputs, sample, strict=True):
             dst.copy_(x)
-        return u.run("u1v1")
+        result = u.run("u1v1")
+        # All readers are queued on this stream. Release factors before the next step.
+        u.owned.pop("u1v1")
+        return result
 
     def group():
         xl.reset(u, init)
@@ -59,7 +62,7 @@ with torch.cuda.stream(torch.cuda.Stream()):
         return dict(ms=ms, peak=peak, loss=loss.item())
 
     cold = group()
-    rows = [group() for _ in range(1 if a.quick else 4)]
+    rows = [group() for _ in range(1 if a.quick else 8)]
 
     # Read back only after timing. Check all weights and both moments.
     def digest(t):

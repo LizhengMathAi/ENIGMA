@@ -56,7 +56,7 @@ with torch.cuda.stream(torch.cuda.Stream()):
         return dict(ms=ms, peak=peak, loss=loss.item())
 
     cold = group()
-    rows = [group() for _ in range(1 if a.quick else 4)]
+    rows = [group() for _ in range(1 if a.quick else 8)]
 
     # Read back only after timing. Check all weights and both moments.
     def digest(t):

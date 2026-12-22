@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import hashlib
+import json
 import ast
 import csv
 import math
@@ -18,6 +19,17 @@ def main():
     assert {p.name for p in cases.iterdir() if p.is_dir()} == {r["case"] for r in rows}
     files = ["baseline_eager", "baseline_compiled", "compiled_rewrite"]
     oom = set()
+    grid = list(csv.DictReader((ROOT / "results/px-grid.csv").open()))
+    assert len(grid) == len(rows)
+    for item, row in zip(grid, rows, strict=True):
+        assert all(row[key] == value for key, value in item.items())
+    reruns = {}
+    for name in ("main", "deterministic"):
+        data = list(csv.DictReader((ROOT / f"results/dit-{name}.csv").open()))
+        assert len(data) == 40
+        reruns[name] = {r["case"]: r for r in data}
+        assert set(reruns[name]) == {r["case"] for r in rows if r["study_id"] == "P5"}
+        assert all(float(r["new_MiB"]) < float(r["old_MiB"]) for r in data)
     for row in rows:
         folder = cases / row["case"]
         assert {p.stem for p in folder.glob("*.py")} == set(files)
@@ -41,13 +53,37 @@ def main():
                 assert row[m + "_GiB"] == "OOM"
             else:
                 assert float(row[m + "_ms"]) > 0 and float(row[m + "_GiB"]) > 0
+                if row["study_id"] == "P5" and m == "E":
+                    assert not row["E/R"]  # E was measured before the compiled rerun.
+                    continue
                 if m != "R":
                     assert math.isclose(
                         float(row[m + "/R"]),
                         float(row[m + "_ms"]) / float(row["R_ms"]),
                         rel_tol=1e-8,
                     )
+        if row["study_id"] == "P5":
+            run = reruns["main"][row["case"]]
+            assert float(row["C_ms"]) == float(run["C_ms"])
+            assert float(row["R_ms"]) == float(run["new_ms"])
+            assert float(row["C_GiB"]) * 1024 == float(run["C_MiB"])
+            assert float(row["R_GiB"]) * 1024 == float(run["new_MiB"])
+            assert run["L_exact"] == run["L_checks"] == "14"
+            assert "u.owned.pop(" in (folder / "compiled_rewrite.py").read_text()
     assert oom == {("wan-49f-b10", "E")} | {(f"wan-49f-b{n}", k) for n in (12, 17) for k in "EC"}
+    # A release checkout should contain only the active DiT runtime and vendor code.
+    if (ROOT / "experiments/dit").is_dir():
+        runtime = json.loads((ROOT / "results/dit-runtime.json").read_text())
+        scripts = {
+            str(p.relative_to(ROOT))
+            for p in (ROOT / "experiments/dit").rglob("*.py")
+            if "vendor" not in p.parts
+        }
+        assert scripts == set(runtime) and len(runtime) == 7, scripts ^ set(runtime)
+        for name, digest in runtime.items():
+            path = ROOT / name
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
+            compile(path.read_text(), str(path), "exec")
     for name in ["SHA256SUMS", "EXTRA.sha256"]:
         if not (ROOT / name).exists() and name != "SHA256SUMS":
             continue

@@ -1,5 +1,7 @@
 # Quick reproduction checks
 
+The receipts below cover the original release. For the revised DiT paths see [normal execution](results/dit-main.csv) and [deterministic execution](results/dit-deterministic.csv). The previous and revised rewrites matched in 560 of 560 deterministic updates. The compiled baseline differed from both rewrites.
+
 Executed **108 isolated runs** on 4 RTX A6000 cards. These cover 25 of 85 configurations including 9 of the nine featured inputs. Multiple initializations of the same case count separately. Every row below has three completed programs with finite recorded losses. The full inventory and CLI checks cover all 255 source files.
 
 The rewrite reproduced the compared archival fields in **26 of 26** runs with corresponding historical evidence. Depending on the model, this check uses state digests, weight digests or only recorded loss. The comparison is against the same mode and initial values. See [the receipts](results/quick-check.json) for the fields actually compared.

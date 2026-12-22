@@ -45,6 +45,12 @@ The speed ratio divides compiled baseline time by compiled rewrite time. These a
 | [SAM 3 boxes](cases/sam3-boxes/) | 1008² | 1.595× |
 | [Wan2.1-1.3B](cases/wan-49f-b2/) | 2 × 49 × 480 × 832 | 1.619× |
 | [SmolVLA](cases/smolvla-b144/) | 144 × 3 views | 1.789× |
-| [DiT-XL/2 BF16](cases/dit-XL-bf16-256-b2/) | 2 × 256² | 1.580× |
+| [DiT-XL/2 BF16](cases/dit-XL-bf16-256-b2/) | 2 × 256² | 1.558× |
+
+## DiT memory update
+
+The revised DiT programs release factors after their final consumer on the same CUDA stream. Across [40 matched comparisons](results/dit-main.csv), every peak fell relative to the previous rewrite. The median saving was **11.98%** and the median ratio of old to new step time was **1.0007×**. For XL/2 BF16 at 256², batch two, the compiled baseline took 84.76 ms and used 12.62 GiB. The rewrite took **54.40 ms** and used **12.04 GiB**.
+
+The [deterministic measurements](results/dit-deterministic.csv) use a separate protocol. The two rewrites matched byte for byte in 560/560 checked updates. The compiled baseline differed in every update. DiT eager timings and reference errors come from the original runs. The matrix leaves DiT E/R blank because the two timings come from different runs.
 
 **Initialization matters.** The published DiT measurements start from seeded random weights. The other families use official model weights with the training state described in the guide. [Upstream DiT](https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/download.py) provides official checkpoints only for XL/2 at 256 and 512. For S/2, B/2 and L/2, an official request prints a notice and records the seeded random fallback. A matching original-format state dictionary can also be supplied.

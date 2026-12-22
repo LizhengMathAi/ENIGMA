@@ -44,7 +44,10 @@ with torch.cuda.stream(torch.cuda.Stream()):
     def update(sample):
         for dst, x in zip(u.inputs, sample, strict=True):
             dst.copy_(x)
-        return u.run("cache4")
+        result = u.run("cache4")
+        # All readers are queued on this stream. Release factors before the next step.
+        u.owned.pop("cache4")
+        return result
 
     def group():
         xl.reset(u, init)
