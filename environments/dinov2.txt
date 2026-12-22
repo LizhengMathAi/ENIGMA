@@ -1,0 +1,22 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128
+triton==3.6.0
+numpy==2.4.4
+scipy==1.17.1
+pillow==12.2.0
+opencv-python==4.13.0.92
+matplotlib==3.10.9
+pyyaml==6.0.3
+setuptools==82.0.1
+psutil==7.2.2
+addict==2.4.0
+yapf==0.40.1
+tomli==2.2.1
+packaging==24.2
+platformdirs==4.3.8
+importlib-metadata==8.6.1
+zipp==3.21.0
+terminaltables==3.1.10
+tifffile==2026.6.1
+tqdm==4.67.3

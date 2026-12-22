@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/facebookresearch/DiT",
+  "commit": "ed81ce2229091fd4ecc9a223645f95cf379d582b",
+  "models_sha256": "1b8031a1340a3d1045c0bdb382334068f5f20e32edf67b3e6aba961ba91846ca",
+  "training_scope": "official model configurations and layers only; see experiment README for changed loss and initialization"
+}

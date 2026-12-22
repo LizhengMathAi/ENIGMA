@@ -1,0 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128
+triton==3.6.0
+accelerate==1.13.0
+transformers==5.22.2
+safetensors==0.8.0
+numpy==2.4.4
+einops==0.8.2
+gymnasium==1.4.0
+num2words==0.5.14
+huggingface-hub==2.8.0
+draccus==0.11.6
+tokenizers==0.23.3
+pillow==12.2.0
+pyyaml==6.0.3
+opencv-python==4.13.0.92
+requests==2.34.2
+typer==0.25.1
+scipy==1.17.1

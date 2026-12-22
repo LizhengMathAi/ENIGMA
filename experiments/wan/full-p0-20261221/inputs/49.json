@@ -1,0 +1,133 @@
+{
+  "rev": "684c0db37a97f3900b4dafdb5d21be9e84157c09",
+  "part": "49",
+  "gpu": "2",
+  "gpu_name": "NVIDIA RTX A6000",
+  "source": "43ff02883e76a2db3cd20cc7357747776d3a35cdee1b9efc2f7902c2cceb5b30",
+  "rows": [
+    {
+      "file": "49-0.pt",
+      "sha256": "ebd0f124b5d11ec5f73b7b10bfd1123f412b569dddb1b00fa05a7e391a940cc1",
+      "clip": "948679b51b3f3c6236de1cb14ae56c7efa840d6441065d296bc0021b8033c094",
+      "shapes": {
+        "latents": [
+          1,
+          32,
+          13,
+          60,
+          104
+        ],
+        "latents_mean": [
+          16
+        ],
+        "latents_std": [
+          16
+        ]
+      }
+    },
+    {
+      "file": "49-1.pt",
+      "sha256": "d1417c19389917f3a51af23a6cfb13f557179c2337b9963cedff9dafc06824e4",
+      "clip": "71fbd8b4a5795f5f292b17c75220fb5fd6b1e1986cb7a1ec1a912003c1701370",
+      "shapes": {
+        "latents": [
+          1,
+          32,
+          13,
+          60,
+          104
+        ],
+        "latents_mean": [
+          16
+        ],
+        "latents_std": [
+          16
+        ]
+      }
+    },
+    {
+      "file": "49-2.pt",
+      "sha256": "463107badef5ea886206abb89f0fce687f9631c3acedfe746ec663b27f712d13",
+      "clip": "7d3bd3a7042bf99567257acb84fcfd280c293838dbf34a3a765735ed35dc5386",
+      "shapes": {
+        "latents": [
+          1,
+          32,
+          13,
+          60,
+          104
+        ],
+        "latents_mean": [
+          16
+        ],
+        "latents_std": [
+          16
+        ]
+      }
+    },
+    {
+      "file": "49-3.pt",
+      "sha256": "0322c5d254155e0c46af80f749f32f43b21afaff0583a809ae3128399c6aca9e",
+      "clip": "3f8bee91d08601a987ea5515ac548c2f6e898fc623900447ba7eb0237c763112",
+      "shapes": {
+        "latents": [
+          1,
+          32,
+          13,
+          60,
+          104
+        ],
+        "latents_mean": [
+          16
+        ],
+        "latents_std": [
+          16
+        ]
+      }
+    },
+    {
+      "file": "49-4.pt",
+      "sha256": "f218941b484ab1621bd12ceef849090abebc284309bddce908c09c74ba255dc0",
+      "clip": "6bdc476c5ef554a5fecc06812394607627434b6073d3b5470f2522e06b692409",
+      "shapes": {
+        "latents": [
+          1,
+          32,
+          13,
+          60,
+          104
+        ],
+        "latents_mean": [
+          16
+        ],
+        "latents_std": [
+          16
+        ]
+      }
+    },
+    {
+      "file": "49-5.pt",
+      "sha256": "eb65d0151b0681fbdacb5806bc5f18d54df102bb9452cf41d3432c6f54cfbbcd",
+      "clip": "e1311e956eb2b9550502bac9efb2d3b6e05765c532a4eacb4e7fa0ed75f7c3c3",
+      "shapes": {
+        "latents": [
+          1,
+          32,
+          13,
+          60,
+          104
+        ],
+        "latents_mean": [
+          16
+        ],
+        "latents_std": [
+          16
+        ]
+      }
+    }
+  ],
+  "hashes": {
+    "model/vae/config.json": "f0c1cc1d7decb5badc384f54691746a27a9aeff49f7ebca974e583389342d527",
+    "model/vae/diffusion_pytorch_model.safetensors": "d6e524b3fffede1787a74e81b30976dce5400c4439ba64222168e607ed19e793"
+  }
+}

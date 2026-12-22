@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv*/
+runs/
+*.pt
+!fixtures/xl*-latents.pt
+!experiments/wan/full-p0-20261221/inputs/*.pt
+*.safetensors
+.env

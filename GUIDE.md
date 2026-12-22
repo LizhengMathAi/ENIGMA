@@ -1,0 +1,41 @@
+# Reproduction guide
+
+## Setup
+
+Each family has its own Python environment. Install the corresponding file under `environments/`. Use a driver compatible with the PyTorch wheel, a C++ toolchain and CUDA with `nvcc` on PATH. Set `CUDACXX` if needed. Use an otherwise idle RTX A6000, expose exactly one GPU per process, and run from the repository root. The original verification host had four 48 GiB cards for independent jobs and about 62 GiB of system RAM. Run large full-tuning and host-offloaded cases individually. Leave at least 37 GiB of host RAM available before running Wan B4 or B10 with offload.
+
+| Case prefix | Environment | Python | Training recipe and input |
+|---|---|---|---|
+| qwen3 | [qwen3](environments/qwen3.txt) | 3.10 | Qwen3-8B with MS-SWIFT, 16 microbatches per update. The letter selects a fixed pair of token batches. |
+| dinov2 | [dinov2](environments/dinov2.txt) | 3.12 | Frozen ViT-B/14 and a freshly seeded trainable ADE20K head. Two images. The official setting loads the backbone. |
+| sam3 | [sam3](environments/sam3.txt) | 3.12 | Official SAM 3 Hydra Trainer and Roboflow recipe with the dogs-jump fixture. Activate the upstream mask alternative or run box detection. Request upstream access to facebook/sam3 and authenticate before restoring the official checkpoint. |
+| wan | [wan](environments/wan.txt) | 3.10 | Wan2.1 T2V with pinned Finetrainers operations and fixed VAE and text features. |
+| smolvla | [smolvla](environments/smolvla.txt) | 3.12 | LeRobot policy. Train the expert and projections. Three 256² inputs are resized to 512². |
+| dit | [dit](environments/dit.txt) | 3.10 | Original DiT layers, learned-range variance objective, explicit class-drop mask and fused AdamW baseline. The pinned timm source is vendored with its license. |
+
+Run `python -B prepare.py CASE --init official` once per configuration or replace `official` with `random`. This restores upstream code, configuration, and the required inputs under the cache selected by each driver. By default this is under `~/.cache/gradient-agent`. Leave the cache variables unset unless relocating it. The random setting can still require upstream files for preprocessing and architecture. Wan and DiT tensors are copied or downloaded on demand and checked against [fixtures.json](fixtures.json). In a Hub checkout use a full snapshot including large files. Git LFS pointer files cannot be used as input tensors.
+
+Pass the same initialization to all three programs. With DiT, `--init checkpoint --checkpoint /path/to/state.pt` strictly loads a matching local state dictionary or its `ema` or `model` member. No optimizer or scheduler state is imported. A missing file for a supported official model should be restored before launching. S, B and L have no official download entry. The effective mode and the requested mode are recorded separately. Never compare timings or numerical errors across different initializations as if they shared a reference.
+
+## Read the programs
+
+E executes the baseline eagerly. C uses the original baseline compilation boundary. R uses the frozen reconstruction and the compilation boundary from the matched experiment. Each file runs a single mode in a fresh interpreter. Inputs, upstream adapters and low-level kernels are shared under `experiments/`. [Their SHA-256 digests](results/frozen-source.json) refer to byte-identical archived sources. See [the entry points](cases/) for the exact route per configuration. All three variants use the same preprocessed data for a given case. These are single-device adaptations of the listed upstream recipes. No multi-epoch jobs are required.
+
+| Family | Baseline path | Rewrite path |
+|---|---|---|
+| Qwen3 | [Recipe](experiments/qwen3-8b/p1-20261221/recipe.py), [update](experiments/qwen3-8b/p1-20261221/update.py) | [Tape](experiments/qwen3-8b/p1-stream-20261221/tape.py), [long sequences](experiments/qwen3-8b/p1-lattice-20261221/long.py), [LoRA offload](experiments/qwen3-8b/p1-memory-20261222/offload.py). Regional or linear-only compilation varies by input. |
+| DINOv2 | [Training](experiments/dinov2/p3-20261221/official.py), [backbone](experiments/dinov2/p3-20261221/body.py) | [Joint reduction](experiments/dinov2/p3-20261221/training.py), [paired contractions](experiments/dinov2/p3-pairs-20261221/replacement.py) |
+| SAM 3 | [Trainer](experiments/sam3/p4-20261222/official.py), compiled MLPs | [Joint execution](experiments/sam3/p4-20261222/joint.py), [adjoints](experiments/sam3/p4-20261222/pullback5.py) |
+| Wan | [Full step](experiments/wan/full-p0-20261221/update.py), [block compilation](experiments/wan/full-p0-20261221/plans.py) | [Adjoint route](experiments/wan/p0-adjoint-20261221/route.py), [capacity](experiments/wan/p0-capacity-20261221/capacity.py) |
+| SmolVLA | [Policy and step](experiments/smolvla/p2-20261221/run.py), vision encoder compilation | [Small batches](experiments/smolvla/p2-20261221/rewrites.py), [fresh inputs](experiments/smolvla/p2-vision-20261221/rewrite.py), [dense contractions](experiments/smolvla/p2-dense-20261221/entry8.py). B1–8 use the historical replay route. |
+| DiT | [Objective](experiments/dit/robustness-20261219/xl.py), [packed step](experiments/dit/robustness-20261219/step.py) | [Lifted products](experiments/dit/robustness-20261219/longsum.py), [XL/2 BF16 B2 schedule](experiments/dit/xl-a6000-search-20261219-bf16/schedule.py) |
+
+## Interpret the results
+
+[Table 14 and Figure 16](matrix.csv) combine timings in milliseconds, peak allocated GiB and final trainable-weight RMSE. The nine rows tagged `featured` supply Figure 17. An OOM records a failed allocation. Separate staged runs allow a numerical comparison even for those rows. Retain the archived OOM in any report on the original experiment.
+
+Each RMSE compares all updated trainable parameters to the same reference for that row. Accumulate squared differences in FP64, divide by the number of parameters and independent trajectories, then take the square root. `64` means FP64 computation. `32/64` uses FP32 model and gradient arithmetic with TF32 disabled and FP64 AdamW master weights and moments. DiT uses step seven, the other experiments step two. DINOv2 pools two trajectories. These measurements do not establish downstream accuracy or convergence.
+
+The quick check confirms that isolated programs execute. It can reduce repetitions or enable expensive state hashing, especially on SAM 3. Its durations include whatever cold starts and audit work the driver records. Use the archived warm measurements for the table. Compare raw step records across repeated runs on an idle card for a new benchmark. The new sources isolate each arm, so allocator history, compilation caches and timings can differ from the historical interleaved run. The comparison tool reports finite losses, matching input or initialization digests where captured and exact state comparisons where available. Floating-point differences are possible even on a strict route. Digest inequality alone does not quantify error. The separate high-precision reference jobs are outside the three timed sources.
+
+The Hub companion adds the two original figure PDFs, 26 input tensors, and a ZIP of per-run JSON evidence. Its records index includes original and distributed digests for any path redactions. Run `python -B verify.py --help-all` to check the inventory and every CLI without initializing CUDA. Upstream code, data and weights remain subject to their respective terms.

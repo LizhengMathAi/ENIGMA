@@ -1,0 +1,7 @@
+# Source before invoking the P2 scripts. Use a dedicated Python 3.12 environment.
+export P2_CACHE="${P2_CACHE:-$HOME/.cache/gradient-agent/smolvla}"
+export PYTHONPATH="$P2_CACHE/packages:$P2_CACHE/lerobot-7b8becc3678ce997f3ed942d2f46db538642b266/src"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MAX_JOBS=1 TORCHINDUCTOR_COMPILE_THREADS=1
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export TOKENIZERS_PARALLELISM=false WANDB_DISABLED=true HF_HUB_DISABLE_TELEMETRY=1
+export HF_HUB_OFFLINE=1 USE_TF=0 USE_FLAX=0 PYTHONDONTWRITEBYTECODE=1

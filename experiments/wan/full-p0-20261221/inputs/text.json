@@ -1,0 +1,94 @@
+{
+  "rev": "684c0db37a97f3900b4dafdb5d21be9e84157c09",
+  "part": "text",
+  "gpu": "3",
+  "gpu_name": "NVIDIA RTX A6000",
+  "source": "43ff02883e76a2db3cd20cc7357747776d3a35cdee1b9efc2f7902c2cceb5b30",
+  "rows": [
+    {
+      "file": "text-0.pt",
+      "sha256": "cdc15d448aac20cbf5ff730562386f4397c09b94259ba679b5a22e4eb6c3e46d",
+      "clip": "948679b51b3f3c6236de1cb14ae56c7efa840d6441065d296bc0021b8033c094",
+      "shapes": {
+        "text": [
+          1,
+          512,
+          4096
+        ]
+      }
+    },
+    {
+      "file": "text-1.pt",
+      "sha256": "90fe13a70ce51101fe4e208facdb76d63680fda1c60acd9d1a16c4b2d1318970",
+      "clip": "71fbd8b4a5795f5f292b17c75220fb5fd6b1e1986cb7a1ec1a912003c1701370",
+      "shapes": {
+        "text": [
+          1,
+          512,
+          4096
+        ]
+      }
+    },
+    {
+      "file": "text-2.pt",
+      "sha256": "413102b232b00576a5b7281710320bb3be89b4eb113bf2c6c1cec546b203022e",
+      "clip": "7d3bd3a7042bf99567257acb84fcfd280c293838dbf34a3a765735ed35dc5386",
+      "shapes": {
+        "text": [
+          1,
+          512,
+          4096
+        ]
+      }
+    },
+    {
+      "file": "text-3.pt",
+      "sha256": "616140a7847c83d97e50fad8fb3635dfb87f59edb056e6881392d019ed0ca486",
+      "clip": "3f8bee91d08601a987ea5515ac548c2f6e898fc623900447ba7eb0237c763112",
+      "shapes": {
+        "text": [
+          1,
+          512,
+          4096
+        ]
+      }
+    },
+    {
+      "file": "text-4.pt",
+      "sha256": "c660c0a8f3b576e5cc8875d7351f879b8eee990a7358ed4c286d447ab10598b4",
+      "clip": "6bdc476c5ef554a5fecc06812394607627434b6073d3b5470f2522e06b692409",
+      "shapes": {
+        "text": [
+          1,
+          512,
+          4096
+        ]
+      }
+    },
+    {
+      "file": "text-5.pt",
+      "sha256": "a9621d119a4932611a291b0ceab779a79865c7106e5de8a398c3f51c4333488b",
+      "clip": "e1311e956eb2b9550502bac9efb2d3b6e05765c532a4eacb4e7fa0ed75f7c3c3",
+      "shapes": {
+        "text": [
+          1,
+          512,
+          4096
+        ]
+      }
+    }
+  ],
+  "hashes": {
+    "model/tokenizer/special_tokens_map.json": "456b58fd240a06c743a7c2cf8008bec501240d68ebd1fc4018ea569505fea270",
+    "model/tokenizer/tokenizer_config.json": "1d8d2a216bf8e70ac15b7ddcea566c4dd0433c024b39a58ca5e4c66bd78defbd",
+    "model/tokenizer/spiece.model": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
+    "model/tokenizer/tokenizer.json": "20a46ac256746594ed7e1e3ef733b83fbc5a6f0922aa7480eda961743de080ef",
+    "model/text_encoder/config.json": "4087b6192155a4643f6d29fd326c4610103130674011ef4d0a53f8bce5de967d",
+    "model/text_encoder/model.safetensors.index.json": "8af791f24a6447aa30c95786f40adf23d3c9df97470d2f36159c8f1113f120b4",
+    "model/text_encoder/model-00005-of-00005.safetensors": "7e76e18d224531b8197a46231cb53daf7f2f6ca707130252becf933026ac4eea",
+    "model/text_encoder/model-00002-of-00005.safetensors": "481c7b2b39771c44df6dd8d13ee12ed072d731b4a650bd092885d4d52db229ad",
+    "model/text_encoder/model-00003-of-00005.safetensors": "f93148bcc04052a169e1e49bfcf6125df6cf9bf243cb9c627da75266cf8e35c3",
+    "model/text_encoder/model-00001-of-00005.safetensors": "c0ef3a140898e228a3520c9adec60743d2e8e5b3d229651bb37f1a3921919f99",
+    "model/text_encoder/model-00004-of-00005.safetensors": "a451792c739c05bca4606190cc2dd16731411bac03b4cf6aacc5767321f857c9"
+  }
+}
