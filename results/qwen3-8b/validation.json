@@ -1,0 +1,503 @@
+{
+  "qwen3-full-A": {
+    "reference_key": "full-A",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": [
+      {
+        "runs": {
+          "E": {
+            "case": "qwen3-full-A",
+            "source": "baseline_eager.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 7405.491665005684,
+            "peak_GiB": 42.29740524291992,
+            "loss": [
+              4.432187423110008,
+              4.851243332028389
+            ],
+            "initial": "3df6ffc0a1fee4cd30c9c18867362bf960ee470ffe403de60f83648fa147c42f",
+            "inputs": "7af304409c30065ce0b220e21b4ac759b6025625b3ad3793382518ddcb5aafce",
+            "weights": "b4cdd35529c662983df15e3ebd68f918661266317911658df947dedd29f141d0",
+            "state": "bb04a56170269275609154bba47934bc57dd1a5895595b44a33570d7c3739d17",
+            "max_rss_KiB": 25154956
+          },
+          "C": {
+            "case": "qwen3-full-A",
+            "source": "baseline_compiled.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 8095.17587449227,
+            "peak_GiB": 42.29740524291992,
+            "loss": [
+              4.433665469288826,
+              4.851522386074066
+            ],
+            "initial": "3df6ffc0a1fee4cd30c9c18867362bf960ee470ffe403de60f83648fa147c42f",
+            "inputs": "7af304409c30065ce0b220e21b4ac759b6025625b3ad3793382518ddcb5aafce",
+            "weights": "9d90202b1d2cbe439356b48c8e39c4b6a016e01370cd2f9b802d71b70c99270c",
+            "state": "ea9344a7da24e6015988670b9e26f336b7554d617767e27a1780cea904d01caf",
+            "max_rss_KiB": 25205604
+          },
+          "R": {
+            "case": "qwen3-full-A",
+            "source": "compiled_rewrite.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 7764.708465489093,
+            "peak_GiB": 42.297386169433594,
+            "loss": [
+              4.433665469288826,
+              4.851522386074066
+            ],
+            "initial": "3df6ffc0a1fee4cd30c9c18867362bf960ee470ffe403de60f83648fa147c42f",
+            "inputs": "7af304409c30065ce0b220e21b4ac759b6025625b3ad3793382518ddcb5aafce",
+            "weights": "9d90202b1d2cbe439356b48c8e39c4b6a016e01370cd2f9b802d71b70c99270c",
+            "state": "ea9344a7da24e6015988670b9e26f336b7554d617767e27a1780cea904d01caf",
+            "max_rss_KiB": 25203468
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.001478046178817749,
+            "weights_digest_equal": false,
+            "state_digest_equal": false
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      },
+      {
+        "runs": {
+          "E": {
+            "case": "qwen3-full-A",
+            "source": "baseline_eager.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "3",
+            "ms": 7120.234755508136,
+            "peak_GiB": 42.29740524291992,
+            "loss": [
+              12.658593446016312,
+              12.601165115833282
+            ],
+            "initial": "aec99a70ad589796b71f7ba69d00385bd3d1dd672bd19c200090355b0882086a",
+            "inputs": "7af304409c30065ce0b220e21b4ac759b6025625b3ad3793382518ddcb5aafce",
+            "weights": "d91ad33795ce343ef6b6e919259e3e3ae164e3682a5db4bd90cfafacf28877ba",
+            "state": "d255da66f995208d5f30dbb237e025413c5bff8e816b2fcce7e8a59cea06462c",
+            "max_rss_KiB": 25005836
+          },
+          "C": {
+            "case": "qwen3-full-A",
+            "source": "baseline_compiled.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "3",
+            "ms": 8276.56659350032,
+            "peak_GiB": 42.29740524291992,
+            "loss": [
+              12.656825304031372,
+              12.601408541202545
+            ],
+            "initial": "aec99a70ad589796b71f7ba69d00385bd3d1dd672bd19c200090355b0882086a",
+            "inputs": "7af304409c30065ce0b220e21b4ac759b6025625b3ad3793382518ddcb5aafce",
+            "weights": "d52780a4f0f87feff795a850e876b6c0ef636c2d873f3cfba41cec28f70b0009",
+            "state": "77a4ef8097873f517a4a0dc7ed1a9057c246d8369ae02bad5ed10bc69174e85f",
+            "max_rss_KiB": 25060096
+          },
+          "R": {
+            "case": "qwen3-full-A",
+            "source": "compiled_rewrite.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "3",
+            "ms": 7554.576167502091,
+            "peak_GiB": 42.297386169433594,
+            "loss": [
+              12.656825304031372,
+              12.601408541202545
+            ],
+            "initial": "aec99a70ad589796b71f7ba69d00385bd3d1dd672bd19c200090355b0882086a",
+            "inputs": "7af304409c30065ce0b220e21b4ac759b6025625b3ad3793382518ddcb5aafce",
+            "weights": "d52780a4f0f87feff795a850e876b6c0ef636c2d873f3cfba41cec28f70b0009",
+            "state": "77a4ef8097873f517a4a0dc7ed1a9057c246d8369ae02bad5ed10bc69174e85f",
+            "max_rss_KiB": 25077204
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.0017681419849395752,
+            "weights_digest_equal": false,
+            "state_digest_equal": false
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      }
+    ]
+  },
+  "qwen3-full-T": {
+    "reference_key": "full-T",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "qwen3-full-B": {
+    "reference_key": "full-B",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "qwen3-full-M": {
+    "reference_key": "full-M",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "qwen3-full-L": {
+    "reference_key": "Qwen3-8B full",
+    "timing_records": {
+      "ECR": "three-modes-20261222/summary.json"
+    },
+    "program_checks": [
+      {
+        "runs": {
+          "E": {
+            "case": "qwen3-full-L",
+            "source": "baseline_eager.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "2",
+            "ms": 30121.792919992004,
+            "peak_GiB": 45.21305561065674,
+            "loss": [
+              0.694397421553731,
+              0.9382075853645802
+            ],
+            "initial": "3df6ffc0a1fee4cd30c9c18867362bf960ee470ffe403de60f83648fa147c42f",
+            "inputs": "fcca79fcee7c383ccd5f7f75709f4543805003f0cc283d5ea7daddb7f9390d6e",
+            "weights": "3d0bc8e7ea33f712ce0e3c82fde20ca0968e3b577d534867326a3252b27ec977",
+            "state": "4ef04c740032da5a1b09611dad444687a0ec2c6aaa37dd33776142eaab9fd1b5",
+            "max_rss_KiB": 27241476
+          },
+          "C": {
+            "case": "qwen3-full-L",
+            "source": "baseline_compiled.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "1",
+            "ms": 30797.7563309978,
+            "peak_GiB": 45.21305561065674,
+            "loss": [
+              0.694397421553731,
+              0.9382075853645802
+            ],
+            "initial": "3df6ffc0a1fee4cd30c9c18867362bf960ee470ffe403de60f83648fa147c42f",
+            "inputs": "fcca79fcee7c383ccd5f7f75709f4543805003f0cc283d5ea7daddb7f9390d6e",
+            "weights": "3d0bc8e7ea33f712ce0e3c82fde20ca0968e3b577d534867326a3252b27ec977",
+            "state": "4ef04c740032da5a1b09611dad444687a0ec2c6aaa37dd33776142eaab9fd1b5",
+            "max_rss_KiB": 27295760
+          },
+          "R": {
+            "case": "qwen3-full-L",
+            "source": "compiled_rewrite.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 16607.68971599464,
+            "peak_GiB": 45.73760414123535,
+            "loss": [
+              0.694397421553731,
+              0.9382075853645802
+            ],
+            "initial": "3df6ffc0a1fee4cd30c9c18867362bf960ee470ffe403de60f83648fa147c42f",
+            "inputs": "fcca79fcee7c383ccd5f7f75709f4543805003f0cc283d5ea7daddb7f9390d6e",
+            "weights": "3d0bc8e7ea33f712ce0e3c82fde20ca0968e3b577d534867326a3252b27ec977",
+            "state": "4ef04c740032da5a1b09611dad444687a0ec2c6aaa37dd33776142eaab9fd1b5",
+            "max_rss_KiB": 29522080
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      }
+    ]
+  },
+  "qwen3-lora-R": {
+    "reference_key": "lora-R",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": [
+      {
+        "runs": {
+          "E": {
+            "case": "qwen3-lora-R",
+            "source": "baseline_eager.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "1",
+            "ms": 7472.741260004113,
+            "peak_GiB": 15.775650024414062,
+            "loss": [
+              4.625693045556545,
+              4.615486115217209
+            ],
+            "initial": "4d11fa84f1c06e213b72d3c211056f4937548281c7e21b4f4a329e27b6dc4f92",
+            "inputs": "79cfde5a58a5c415d1e04624535b1f411e9ae3302191e68d5d21bc8a9ecc849c",
+            "weights": "68da544a1b23a33515e46a71dfebd741f77667cc050e8c32bda9190f0d01ea37",
+            "state": "9b4eb8ef7c9f46b8b3a0e3911e7158bf8b0fa699af3923cdaf66059d726b500e",
+            "max_rss_KiB": 2722484
+          },
+          "C": {
+            "case": "qwen3-lora-R",
+            "source": "baseline_compiled.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "1",
+            "ms": 9126.207965004141,
+            "peak_GiB": 15.749282836914062,
+            "loss": [
+              4.625502534210682,
+              4.417151466012001
+            ],
+            "initial": "4d11fa84f1c06e213b72d3c211056f4937548281c7e21b4f4a329e27b6dc4f92",
+            "inputs": "79cfde5a58a5c415d1e04624535b1f411e9ae3302191e68d5d21bc8a9ecc849c",
+            "weights": "37f02eae6fcce6c9dbb782e9dd8ea6946ad3aab642f0fc926f69b0c7e8643176",
+            "state": "ce3181ca25c3f944f005abfd476e5db512bd875b5fe67999bcebe0ca86fe5838",
+            "max_rss_KiB": 2690668
+          },
+          "R": {
+            "case": "qwen3-lora-R",
+            "source": "compiled_rewrite.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "1",
+            "ms": 7578.418320001219,
+            "peak_GiB": 16.125842571258545,
+            "loss": [
+              4.625502534210682,
+              4.417151466012001
+            ],
+            "initial": "4d11fa84f1c06e213b72d3c211056f4937548281c7e21b4f4a329e27b6dc4f92",
+            "inputs": "79cfde5a58a5c415d1e04624535b1f411e9ae3302191e68d5d21bc8a9ecc849c",
+            "weights": "37f02eae6fcce6c9dbb782e9dd8ea6946ad3aab642f0fc926f69b0c7e8643176",
+            "state": "ce3181ca25c3f944f005abfd476e5db512bd875b5fe67999bcebe0ca86fe5838",
+            "max_rss_KiB": 3103232
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.19833464920520782,
+            "weights_digest_equal": false,
+            "state_digest_equal": false
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      },
+      {
+        "runs": {
+          "E": {
+            "case": "qwen3-lora-R",
+            "source": "baseline_eager.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "1",
+            "ms": 7267.671568013611,
+            "peak_GiB": 15.775650024414062,
+            "loss": [
+              12.713089317083359,
+              12.811161518096924
+            ],
+            "initial": "ff5546aaff3fb0a3fa2c134ed9b69faee0b7a856979416561e1f7a7a8fdff896",
+            "inputs": "79cfde5a58a5c415d1e04624535b1f411e9ae3302191e68d5d21bc8a9ecc849c",
+            "weights": "54847342fa6d57dbe0adc64a09f682ee2cfe42182f56a1412d23f5b92cdeb555",
+            "state": "4971041f8cc6a9d259687233deb7fdab24d55f09d243e1de0cfb74c8765de2e4",
+            "max_rss_KiB": 1936420
+          },
+          "C": {
+            "case": "qwen3-lora-R",
+            "source": "baseline_compiled.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "1",
+            "ms": 8683.687200507848,
+            "peak_GiB": 15.749282836914062,
+            "loss": [
+              12.70668375492096,
+              12.797664225101471
+            ],
+            "initial": "ff5546aaff3fb0a3fa2c134ed9b69faee0b7a856979416561e1f7a7a8fdff896",
+            "inputs": "79cfde5a58a5c415d1e04624535b1f411e9ae3302191e68d5d21bc8a9ecc849c",
+            "weights": "f16c1045b22bdac0b74f9e4a441b7bc794dde75ab8b7087119927783b3aa152c",
+            "state": "73c26336ed60bc8703cfd951414a6e3700809719a864d16eb4eeb61d2c752054",
+            "max_rss_KiB": 2004424
+          },
+          "R": {
+            "case": "qwen3-lora-R",
+            "source": "compiled_rewrite.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "1",
+            "ms": 7189.639375996194,
+            "peak_GiB": 16.125842571258545,
+            "loss": [
+              12.70668375492096,
+              12.797664225101471
+            ],
+            "initial": "ff5546aaff3fb0a3fa2c134ed9b69faee0b7a856979416561e1f7a7a8fdff896",
+            "inputs": "79cfde5a58a5c415d1e04624535b1f411e9ae3302191e68d5d21bc8a9ecc849c",
+            "weights": "f16c1045b22bdac0b74f9e4a441b7bc794dde75ab8b7087119927783b3aa152c",
+            "state": "73c26336ed60bc8703cfd951414a6e3700809719a864d16eb4eeb61d2c752054",
+            "max_rss_KiB": 2998132
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.01349729299545288,
+            "weights_digest_equal": false,
+            "state_digest_equal": false
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      }
+    ]
+  },
+  "qwen3-lora-A": {
+    "reference_key": "lora-A",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "qwen3-lora-T": {
+    "reference_key": "lora-T",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "qwen3-lora-B": {
+    "reference_key": "projection-B",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "qwen3-lora-D": {
+    "reference_key": "lora-D",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "qwen3-lora-M": {
+    "reference_key": "Qwen3-8B lora",
+    "timing_records": {
+      "ECR": "three-modes-20261222/summary.json"
+    },
+    "program_checks": [
+      {
+        "runs": {
+          "E": {
+            "case": "qwen3-lora-M",
+            "source": "baseline_eager.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "1",
+            "ms": 19691.962424491066,
+            "peak_GiB": 18.92143440246582,
+            "loss": [
+              0.8041440453380346,
+              0.7034706696867943
+            ],
+            "initial": "4d11fa84f1c06e213b72d3c211056f4937548281c7e21b4f4a329e27b6dc4f92",
+            "inputs": "a04bf84e874ba50ec4280cf56fd6bcdbd84e42855ed533a74e46eeff483258c2",
+            "weights": "05cf031eb222457f53d138697a29ec86dd5c82501a01dd5d9c80a094f9c71ff6",
+            "state": "e9192c89f9a8597e2274727b29d18a7779f85c1fe338b8832d4250115621e1fd",
+            "max_rss_KiB": 2714316
+          },
+          "C": {
+            "case": "qwen3-lora-M",
+            "source": "baseline_compiled.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "1",
+            "ms": 20983.753548993263,
+            "peak_GiB": 18.92143440246582,
+            "loss": [
+              0.8041440453380346,
+              0.7034706696867943
+            ],
+            "initial": "4d11fa84f1c06e213b72d3c211056f4937548281c7e21b4f4a329e27b6dc4f92",
+            "inputs": "a04bf84e874ba50ec4280cf56fd6bcdbd84e42855ed533a74e46eeff483258c2",
+            "weights": "05cf031eb222457f53d138697a29ec86dd5c82501a01dd5d9c80a094f9c71ff6",
+            "state": "e9192c89f9a8597e2274727b29d18a7779f85c1fe338b8832d4250115621e1fd",
+            "max_rss_KiB": 2723540
+          },
+          "R": {
+            "case": "qwen3-lora-M",
+            "source": "compiled_rewrite.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "1",
+            "ms": 17743.530709514744,
+            "peak_GiB": 18.96318244934082,
+            "loss": [
+              0.8041440453380346,
+              0.7034706696867943
+            ],
+            "initial": "4d11fa84f1c06e213b72d3c211056f4937548281c7e21b4f4a329e27b6dc4f92",
+            "inputs": "a04bf84e874ba50ec4280cf56fd6bcdbd84e42855ed533a74e46eeff483258c2",
+            "weights": "05cf031eb222457f53d138697a29ec86dd5c82501a01dd5d9c80a094f9c71ff6",
+            "state": "e9192c89f9a8597e2274727b29d18a7779f85c1fe338b8832d4250115621e1fd",
+            "max_rss_KiB": 8916340
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      }
+    ]
+  }
+}

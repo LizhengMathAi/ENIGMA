@@ -1,0 +1,358 @@
+{
+  "sam3-masks": {
+    "reference_key": "SAM 3",
+    "timing_records": {
+      "ECR": "three-modes-20261222/summary.json"
+    },
+    "program_checks": [
+      {
+        "runs": {
+          "E": {
+            "case": "sam3-masks",
+            "source": "baseline_eager.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "0",
+            "ms": 1011.4253399951849,
+            "peak_GiB": 16.295939445495605,
+            "loss": [
+              36.55328369140625,
+              38.27695083618164,
+              88.6362075805664,
+              37.03657150268555,
+              82.87505340576172,
+              37.80331802368164,
+              31.789016723632812
+            ],
+            "initial": "4b79e5e88080e5e6eaa4fe3674ac656d19609a11ec5852a4453bd6c072ac3e80",
+            "inputs": "ed86dc6880a90456a2931af0a0fa9c5f8683d05c1dc52142cc45044170f7a3e9",
+            "weights": "ba34c86e12ba40d46db26096f093eb3abdad266eb7ebee7467ae88a9cf3acc50",
+            "state": "075e307d6e21842f2b606987eb91c8748fdd64b1930a496951e9f5c859fe29b7",
+            "max_rss_KiB": 7900720
+          },
+          "C": {
+            "case": "sam3-masks",
+            "source": "baseline_compiled.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "0",
+            "ms": 1003.0218009778764,
+            "peak_GiB": 15.717463493347168,
+            "loss": [
+              36.527645111083984,
+              38.29755401611328,
+              88.69464111328125,
+              37.19021224975586,
+              83.01499938964844,
+              37.90224075317383,
+              31.832542419433594
+            ],
+            "initial": "4b79e5e88080e5e6eaa4fe3674ac656d19609a11ec5852a4453bd6c072ac3e80",
+            "inputs": "ed86dc6880a90456a2931af0a0fa9c5f8683d05c1dc52142cc45044170f7a3e9",
+            "weights": "d34add25ca352e5f4eb9351a2ceeae898beb5b67a9dc896a8359e6c80e4b7617",
+            "state": "49df4f9f0a7a7e9a4bb9378e4da372c8c43f0b3bdd1e4a8dec8cc3d7262a351e",
+            "max_rss_KiB": 7902456
+          },
+          "R": {
+            "case": "sam3-masks",
+            "source": "compiled_rewrite.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "0",
+            "ms": 529.0225970093161,
+            "peak_GiB": 15.538255214691162,
+            "loss": [
+              36.527645111083984,
+              38.29755401611328,
+              88.69464111328125,
+              37.19021224975586,
+              83.01499938964844,
+              37.90224075317383,
+              31.832542419433594
+            ],
+            "initial": "4b79e5e88080e5e6eaa4fe3674ac656d19609a11ec5852a4453bd6c072ac3e80",
+            "inputs": "ed86dc6880a90456a2931af0a0fa9c5f8683d05c1dc52142cc45044170f7a3e9",
+            "weights": "d34add25ca352e5f4eb9351a2ceeae898beb5b67a9dc896a8359e6c80e4b7617",
+            "state": "49df4f9f0a7a7e9a4bb9378e4da372c8c43f0b3bdd1e4a8dec8cc3d7262a351e",
+            "max_rss_KiB": 7903556
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.1536407470703125,
+            "weights_digest_equal": false,
+            "state_digest_equal": false
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      },
+      {
+        "runs": {
+          "E": {
+            "case": "sam3-masks",
+            "source": "baseline_eager.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "0",
+            "ms": 1007.8794999863021,
+            "peak_GiB": 16.295939445495605,
+            "loss": [
+              404.320068359375,
+              504.52032470703125,
+              420.1808166503906,
+              298.5266418457031,
+              304.03216552734375,
+              341.37530517578125,
+              204.50399780273438
+            ],
+            "initial": "7f77fe024ba0ea1d7a6825cb195b22aa386187cfd010500c6ae43ea9e43acf7a",
+            "inputs": "ed86dc6880a90456a2931af0a0fa9c5f8683d05c1dc52142cc45044170f7a3e9",
+            "weights": "fef46945776ee10cba1b5b9a146a419d4cce23dd3a665c07144b417fc1ef1b73",
+            "state": "c642c365d982dd33d9c51ed942dd6bcdd55b7c3aafb8d1df8a7ac37d25eab02d",
+            "max_rss_KiB": 4608660
+          },
+          "C": {
+            "case": "sam3-masks",
+            "source": "baseline_compiled.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "0",
+            "ms": 993.3658709924202,
+            "peak_GiB": 15.717463493347168,
+            "loss": [
+              404.427001953125,
+              503.9144287109375,
+              420.14434814453125,
+              298.4418640136719,
+              303.9575500488281,
+              341.1942138671875,
+              204.4871368408203
+            ],
+            "initial": "7f77fe024ba0ea1d7a6825cb195b22aa386187cfd010500c6ae43ea9e43acf7a",
+            "inputs": "ed86dc6880a90456a2931af0a0fa9c5f8683d05c1dc52142cc45044170f7a3e9",
+            "weights": "f72c69ca9542b4eccec4e49e4d26b16dfd249c2688a2e5bffc96c2361c838eac",
+            "state": "4e660d56efeea0d0def2282782c3705f51a1ed7171fc1e577261b06e51330951",
+            "max_rss_KiB": 4608524
+          },
+          "R": {
+            "case": "sam3-masks",
+            "source": "compiled_rewrite.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "0",
+            "ms": 528.4918550169095,
+            "peak_GiB": 15.335400104522705,
+            "loss": [
+              404.427001953125,
+              503.9144287109375,
+              420.14434814453125,
+              298.4418640136719,
+              303.9575500488281,
+              341.1942138671875,
+              204.4871368408203
+            ],
+            "initial": "7f77fe024ba0ea1d7a6825cb195b22aa386187cfd010500c6ae43ea9e43acf7a",
+            "inputs": "ed86dc6880a90456a2931af0a0fa9c5f8683d05c1dc52142cc45044170f7a3e9",
+            "weights": "f72c69ca9542b4eccec4e49e4d26b16dfd249c2688a2e5bffc96c2361c838eac",
+            "state": "4e660d56efeea0d0def2282782c3705f51a1ed7171fc1e577261b06e51330951",
+            "max_rss_KiB": 4608924
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.60589599609375,
+            "weights_digest_equal": false,
+            "state_digest_equal": false
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      }
+    ]
+  },
+  "sam3-boxes": {
+    "reference_key": "SAM 3 box",
+    "timing_records": {
+      "ECR": "figure-sweep-20261222/summary.json"
+    },
+    "program_checks": [
+      {
+        "runs": {
+          "E": {
+            "case": "sam3-boxes",
+            "source": "baseline_eager.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 919.5403890043963,
+            "peak_GiB": 15.672446250915527,
+            "loss": [
+              29.209596633911133,
+              32.0517463684082,
+              63.900516510009766,
+              30.585723876953125,
+              64.92664337158203,
+              26.88489532470703,
+              25.70316505432129
+            ],
+            "initial": "5c52e727f93980ee6189b80289c032bbd9eaca822483922c8252b9a3667dd8bd",
+            "inputs": "2ae5c7076f6fe4f419b7570b22ee7af69a2f1b18728deb12fc195a8b284831dc",
+            "weights": "d1bb79038d996daeaff4a55d5ba594edda463988ecf9c1dec8dc3c0be3450a52",
+            "state": "a9cbaef71817ce24bc5b1bb3b72dc48a9113bcddb034a715532a6ad5ad42cf35",
+            "max_rss_KiB": 7893196
+          },
+          "C": {
+            "case": "sam3-boxes",
+            "source": "baseline_compiled.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 887.8998580039479,
+            "peak_GiB": 15.09397029876709,
+            "loss": [
+              29.196212768554688,
+              32.07706069946289,
+              64.00188446044922,
+              30.542675018310547,
+              64.603515625,
+              26.852306365966797,
+              25.81692886352539
+            ],
+            "initial": "5c52e727f93980ee6189b80289c032bbd9eaca822483922c8252b9a3667dd8bd",
+            "inputs": "2ae5c7076f6fe4f419b7570b22ee7af69a2f1b18728deb12fc195a8b284831dc",
+            "weights": "9de679017b17a2fade210e7763b78a13c553e7c3b4de262554cfd37fd5d8f14c",
+            "state": "c1e62d514bdb128c1e87c8f79b1b926ba817eb47fc4e042952c8ed3b0ed75a82",
+            "max_rss_KiB": 7894836
+          },
+          "R": {
+            "case": "sam3-boxes",
+            "source": "compiled_rewrite.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 553.2364130194765,
+            "peak_GiB": 14.716772556304932,
+            "loss": [
+              29.196212768554688,
+              32.07706069946289,
+              64.00188446044922,
+              30.542675018310547,
+              64.603515625,
+              26.852306365966797,
+              25.81692886352539
+            ],
+            "initial": "5c52e727f93980ee6189b80289c032bbd9eaca822483922c8252b9a3667dd8bd",
+            "inputs": "2ae5c7076f6fe4f419b7570b22ee7af69a2f1b18728deb12fc195a8b284831dc",
+            "weights": "9de679017b17a2fade210e7763b78a13c553e7c3b4de262554cfd37fd5d8f14c",
+            "state": "c1e62d514bdb128c1e87c8f79b1b926ba817eb47fc4e042952c8ed3b0ed75a82",
+            "max_rss_KiB": 7892956
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.32312774658203125,
+            "weights_digest_equal": false,
+            "state_digest_equal": false
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      },
+      {
+        "runs": {
+          "E": {
+            "case": "sam3-boxes",
+            "source": "baseline_eager.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "3",
+            "ms": 897.7871820097789,
+            "peak_GiB": 15.672446250915527,
+            "loss": [
+              260.4585266113281,
+              224.61265563964844,
+              240.54734802246094,
+              183.01913452148438,
+              163.48951721191406,
+              158.66795349121094,
+              112.0674057006836
+            ],
+            "initial": "dccfc733e9cdf223c80aa26397124dcd1775c9e859ec7e8d7c9c172717b1f0e4",
+            "inputs": "2ae5c7076f6fe4f419b7570b22ee7af69a2f1b18728deb12fc195a8b284831dc",
+            "weights": "71f3d3345bd6e9575b2d8fe56f4e532208752ffcbcaf40e5ac4b646ce4d8c4ca",
+            "state": "f269308692a9de31108cbdb9ad53f4248f6ce6e977b7313db13a10560074c4a5",
+            "max_rss_KiB": 4599800
+          },
+          "C": {
+            "case": "sam3-boxes",
+            "source": "baseline_compiled.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "3",
+            "ms": 892.3715199925937,
+            "peak_GiB": 15.09397029876709,
+            "loss": [
+              260.4837646484375,
+              224.574462890625,
+              240.32882690429688,
+              183.00645446777344,
+              163.54356384277344,
+              158.76480102539062,
+              112.1077880859375
+            ],
+            "initial": "dccfc733e9cdf223c80aa26397124dcd1775c9e859ec7e8d7c9c172717b1f0e4",
+            "inputs": "2ae5c7076f6fe4f419b7570b22ee7af69a2f1b18728deb12fc195a8b284831dc",
+            "weights": "cca8d1ed40680fe725d0092bc0399be3c2eebf067874e31d452ed2f495e1f99e",
+            "state": "304e41e0be45904a58b3407e6467dbfe88b1e124e85510d08363976899f8b780",
+            "max_rss_KiB": 4600068
+          },
+          "R": {
+            "case": "sam3-boxes",
+            "source": "compiled_rewrite.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "3",
+            "ms": 558.3538019855041,
+            "peak_GiB": 14.716772556304932,
+            "loss": [
+              260.4837646484375,
+              224.574462890625,
+              240.32882690429688,
+              183.00645446777344,
+              163.54356384277344,
+              158.76480102539062,
+              112.1077880859375
+            ],
+            "initial": "dccfc733e9cdf223c80aa26397124dcd1775c9e859ec7e8d7c9c172717b1f0e4",
+            "inputs": "2ae5c7076f6fe4f419b7570b22ee7af69a2f1b18728deb12fc195a8b284831dc",
+            "weights": "cca8d1ed40680fe725d0092bc0399be3c2eebf067874e31d452ed2f495e1f99e",
+            "state": "304e41e0be45904a58b3407e6467dbfe88b1e124e85510d08363976899f8b780",
+            "max_rss_KiB": 4599296
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.2185211181640625,
+            "weights_digest_equal": false,
+            "state_digest_equal": false
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      }
+    ]
+  }
+}

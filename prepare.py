@@ -33,9 +33,22 @@ def sha(p):
     return h.hexdigest()
 
 
-def fixture(name, where=None):
-    dst = where or ROOT / name
-    expected = json.loads((ROOT / "fixtures.json").read_text())[name]
+def tensor_inputs(family):
+    if family == "dit":
+        folder = "experiments/dit/inputs"
+        manifest = ROOT / folder / "SHA256SUMS"
+    else:
+        folder = "experiments/" + FOLDERS[family]
+        manifest = LIB / FOLDERS[family] / "SHA256SUMS"
+    data = {}
+    for line in manifest.read_text().splitlines():
+        digest, name = line.split("  ", 1)
+        if name.endswith(".pt"):
+            data[folder + "/" + name] = digest
+    return data
+
+
+def fixture(name, dst, expected):
     if dst.exists():
         if sha(dst) != expected:
             raise ValueError(f"Changed file {dst}. Move it aside to restore the original.")
@@ -104,23 +117,21 @@ def main():
         side = int(a.case.split("-")[3])
         cache = Path(os.environ.get("DIT_CACHE", CACHE))
         name = f"xl{side}-latents.pt"
-        fixture("fixtures/" + name, cache / name)
+        if init == "official" and not a.case.startswith("dit-XL-"):
+            p.error(
+                "Official DiT weights require XL/2. Choose --init random or provide a checkpoint."
+            )
+        rel = "experiments/dit/inputs/" + name
+        fixture(rel, cache / name, tensor_inputs(family)[rel])
         if init == "official" and not a.fixtures_only:
-            if not a.case.startswith("dit-XL-"):
-                print(
-                    "Upstream provides XL/2 weights only. This case will use seeded random initialization."
-                )
-                return
             dit_checkpoint(side, cache)
         return
     if init == "checkpoint":
         p.error("Custom state_dict loading is for DiT")
     directory = LIB / FOLDERS[family]
     if family == "wan":
-        prefix = "experiments/" + FOLDERS[family] + "/inputs/"
-        for name in json.loads((ROOT / "fixtures.json").read_text()):
-            if name.startswith(prefix):
-                fixture(name, directory / "inputs" / Path(name).name)
+        for name, digest in tensor_inputs(family).items():
+            fixture(name, directory / "inputs" / Path(name).name, digest)
     if a.fixtures_only:
         return
     args = []

@@ -9,48 +9,33 @@ tags:
 
 **E**quivalent but **N**on-**I**somorphic Computational **G**raphs for **M**odel Training **A**cceleration
 
-Compare three implementations of a single-device training update on an NVIDIA RTX A6000. Each [configuration](CASES.md) has three directly executable Python sources. Start with [DINOv2 at 2048²](cases/dinov2-strict-2048/) or [DiT-XL/2](cases/dit-XL-bf16-256-b2/). The repository distributes training code and measurements. Obtain model weights from their upstream providers.
+Measure one training update on a single NVIDIA RTX A6000. Each model page includes the environment, a runnable example, the measured configurations and the numerical checks. The three programs for each configuration run independently on the same preprocessed inputs.
 
-[Source repository](https://github.com/LizhengMathAi/ENIGMA) · [Companion archive](https://huggingface.co/UniversalAlgorithmic/ENIGMA) · [Setup and measurement notes](GUIDE.md)
+[GitHub](https://github.com/LizhengMathAi/ENIGMA) · [Hugging Face](https://huggingface.co/UniversalAlgorithmic/ENIGMA) · [Setup](GUIDE.md) · [Validation](VALIDATION.md) · [All measurements](matrix.csv)
 
-## Reproduce one comparison
+## Featured results
 
-Use Linux, Python 3.10, an Ampere RTX A6000 with 48 GiB, and a matching CUDA toolchain for this DiT example. Use a fresh environment for each family. Set the visible GPU before starting Python. For a source-only checkout, authenticate with the companion Hub repository for the input tensors. An already downloaded companion archive contains these tensors.
+**E** runs the eager baseline, **C** compiles the baseline and **R** compiles the rewritten update. Speedup is C time divided by R time. Peak memory measures GPU allocations during the timed window.
+
+| Model | Update | Input | Batch | C → R (ms) | Speedup | C → R (GiB) |
+|---|---|---|---:|---:|---:|---:|
+| [Qwen3-8B](results/qwen3-8b/README.md) | Full | 22,140 → 29,037 tokens per update | 16 | 31,898.99 → 16,207.31 | **1.968×** | 45.213 → 45.738 |
+| [Qwen3-8B](results/qwen3-8b/README.md) | LoRA | 13,058 → 18,677 tokens per update | 16 | 22,947.06 → 17,684.37 | **1.298×** | 18.921 → 18.963 |
+| [DINOv2-B/14](results/dinov2/README.md) | Head strict | 2048² | 2 | 5,606.97 → 2,508.17 | **2.235×** | 14.823 → 2.492 |
+| [DINOv2-B/14](results/dinov2/README.md) | Head mixed | 2048² | 2 | 5,606.97 → 1,310.42 | **4.279×** | 14.823 → 2.121 |
+| [SAM 3](results/sam3/README.md) | Full masks | 1008², two prompts | 1 | 1,008.31 → 531.89 | **1.896×** | 15.717 → 15.538 |
+| [SAM 3](results/sam3/README.md) | Full boxes | 1008² | 1 | 875.90 → 549.31 | **1.595×** | 15.094 → 14.717 |
+| [Wan2.1-1.3B](results/wan/README.md) | Full | 49 × 480 × 832 | 2 | 19,987.10 → 12,344.22 | **1.619×** | 15.676 → 6.372 |
+| [SmolVLA](results/smolvla/README.md) | Expert and projections | 3 × 256² → 512² | 144 | 2,501.54 → 1,398.03 | **1.789×** | 41.838 → 11.267 |
+| [DiT-XL/2](results/dit/README.md) | Full BF16 | 256² | 2 | 84.76 → 54.40 | **1.558×** | 12.623 → 12.037 |
+
+## Reproduce a result
+
+Open a model page above and run its two commands from the repository root. Use a separate Python environment for each model. To inspect a run before installing GPU dependencies, choose a case ID from [matrix.csv](matrix.csv) and print its commands.
 
 ```bash
-python -m pip install -r environments/dit.txt
 python -B verify.py
-export CUDA_VISIBLE_DEVICES=0
-case_id=dit-XL-bf16-256-b2
-python -B prepare.py "$case_id" --init random
-python -B "cases/$case_id/baseline_eager.py"    --init random --quick --out runs/E
-python -B "cases/$case_id/baseline_compiled.py" --init random --quick --out runs/C
-python -B "cases/$case_id/compiled_rewrite.py"  --init random --quick --out runs/R
-python -B compare.py --E runs/E --C runs/C --R runs/R
+python -B reproduce.py dinov2-strict-2048 --out runs/dinov2-strict-2048 --dry-run
 ```
 
-Use a new output directory per process. Omit `--quick` to run the longer protocol. Each entry records initialization and writes its own result. The original baselines, compilation regions and rewrites can be inspected in the [source guide](GUIDE.md). For an immediately readable diff, compare [E](cases/dinov2-strict-2048/baseline_eager.py), [C](cases/dinov2-strict-2048/baseline_compiled.py) and [R](cases/dinov2-strict-2048/compiled_rewrite.py).
-
-## Nine featured comparisons
-
-The speed ratio divides compiled baseline time by compiled rewrite time. All timings cover short training trajectories on the same GPU model. The [full matrix](matrix.csv) includes 85 configurations, 250 completed timing and memory pairs, five capacity failures, and 255 final trainable-weight RMSE measurements. See [the numerical references](results/px-reference-errors.csv) and the [quick validation results](VALIDATION.md) for separate evidence.
-
-| Model and update | Workload | C / R |
-|---|---|---:|
-| [Qwen3-8B full](cases/qwen3-full-L/) | 22,140 → 29,037 tokens | 1.968× |
-| [Qwen3-8B LoRA](cases/qwen3-lora-M/) | 13,058 → 18,677 tokens | 1.298× |
-| [DINOv2-B/14 strict](cases/dinov2-strict-2048/) | 2 × 2048² | 2.235× |
-| [DINOv2-B/14 mixed](cases/dinov2-mixed-2048/) | 2 × 2048² | 4.279× |
-| [SAM 3 masks](cases/sam3-masks/) | 1008², two prompts | 1.896× |
-| [SAM 3 boxes](cases/sam3-boxes/) | 1008² | 1.595× |
-| [Wan2.1-1.3B](cases/wan-49f-b2/) | 2 × 49 × 480 × 832 | 1.619× |
-| [SmolVLA](cases/smolvla-b144/) | 144 × 3 views | 1.789× |
-| [DiT-XL/2 BF16](cases/dit-XL-bf16-256-b2/) | 2 × 256² | 1.558× |
-
-## DiT
-
-The rewrite releases each factor after its final consumer has been queued on the same CUDA stream. Across [40 configurations](results/dit-main.csv), the median speedup over the compiled baseline was **1.146×**. Peak allocation fell in **23 of 40** configurations. On XL/2 BF16 at 256² with batch two, step time fell from 84.76 to **54.40 ms** and peak allocation from 12.62 to **12.04 GiB**.
-
-The [validation report](VALIDATION.md) gives the FP64 weight errors, the [paired state checks](results/dit-precision.csv) and the [deterministic timings](results/dit-deterministic.csv). The two compiled programs differ in floating-point arithmetic. DiT E was timed separately, so its E/R cell is empty.
-
-**Initialization matters.** The published DiT measurements start from seeded random weights. The other families use official model weights with the training state described in the guide. [Upstream DiT](https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/download.py) provides official checkpoints only for XL/2 at 256 and 512. For S/2, B/2 and L/2, an official request prints a notice and records the seeded random fallback. A matching original-format state dictionary can also be supplied.
+Remove `--dry-run` to prepare the inputs and launch the programs. The run writes per-program outputs and `comparison.json`. Upstream providers supply the model weights. The Hugging Face repository also includes input tensors, measurement records, reference programs and the offline check `python -B evidence/recompute.py`.

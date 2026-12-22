@@ -3,7 +3,7 @@ __pycache__/
 .venv*/
 runs/
 *.pt
-!fixtures/xl*-latents.pt
+!experiments/dit/inputs/*.pt
 !experiments/wan/full-p0-20261221/inputs/*.pt
 *.safetensors
 .env

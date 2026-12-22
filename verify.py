@@ -1,6 +1,7 @@
-"""Offline inventory, file digests, table cross-checks and source independence."""
+"""Check the local release, results and independent entry points without a GPU."""
 
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import ast
@@ -9,106 +10,129 @@ import math
 import subprocess
 import sys
 
+from compare import ARMS
+from reproduce import commands
+from prepare import tensor_inputs
+
 ROOT = Path(__file__).resolve().parent
 
 
-def main():
-    rows = list(csv.DictReader((ROOT / "matrix.csv").open()))
-    cases = ROOT / "cases"
-    assert len(rows) == len({r["case"] for r in rows}) == 85
-    assert {p.name for p in cases.iterdir() if p.is_dir()} == {r["case"] for r in rows}
-    files = ["baseline_eager", "baseline_compiled", "compiled_rewrite"]
-    oom = set()
-    grid = list(csv.DictReader((ROOT / "results/px-grid.csv").open()))
-    assert len(grid) == len(rows)
-    for item, row in zip(grid, rows, strict=True):
-        assert all(row[key] == value for key, value in item.items())
-    reruns = {}
-    for name in ("main", "deterministic"):
-        data = list(csv.DictReader((ROOT / f"results/dit-{name}.csv").open()))
-        assert len(data) == 40
-        reruns[name] = {r["case"]: r for r in data}
-        assert set(reruns[name]) == {r["case"] for r in rows if r["case"].startswith("dit-")}
-        for r in data:
-            assert float(r["R_MiB"]) > 0 and float(r["C_MiB"]) > 0
-            assert math.isclose(float(r["C_ms"]) / float(r["R_ms"]), float(r["C/R"]))
-    with (ROOT / "results/dit-precision.csv").open() as f:
-        precision = list(csv.DictReader(f))
-    assert len(precision) == 80 and {(r["case"], r["seed"]) for r in precision} == {
-        (case, seed) for case in reruns["main"] for seed in ("2029", "2039")
-    }
-    assert sum(int(r["updates"]) for r in precision) == 560
-    assert all(0 <= int(r["exact_updates"]) <= int(r["updates"]) for r in precision)
-    quick = json.loads((ROOT / "results/quick-check.json").read_text())
-    for receipt in quick:
-        for arm, stem in zip("ECR", files, strict=True):
-            run = receipt["runs"][arm]
-            if run["case"].startswith("dit-"):
-                assert (
-                    hashlib.sha256((cases / run["case"] / (stem + ".py")).read_bytes()).hexdigest()
-                    == run["source_sha256"]
-                )
-    for row in rows:
-        folder = cases / row["case"]
-        assert {p.stem for p in folder.glob("*.py")} == set(files)
-        for m, stem in zip("ECR", files, strict=True):
-            src = folder / (stem + ".py")
-            code = src.read_text()
-            compile(code, str(src), "exec")
-            for node in ast.walk(ast.parse(code)):
-                if isinstance(node, ast.ImportFrom):
-                    assert node.module not in files
-                if isinstance(node, ast.Import):
-                    assert not any(a.name in files for a in node.names)
-            assert "prepare(__file__" in code or "prepare(\n" in code
-            if "--help-all" in sys.argv:
-                subprocess.run(
-                    [sys.executable, "-B", src, "--help"], check=True, stdout=subprocess.DEVNULL
-                )
-            assert math.isfinite(float(row[m + "_RMSE"])) and float(row[m + "_RMSE"]) >= 0
-            if row[m + "_ms"] == "OOM":
-                oom.add((row["case"], m))
-                assert row[m + "_GiB"] == "OOM"
-            else:
-                assert float(row[m + "_ms"]) > 0 and float(row[m + "_GiB"]) > 0
-                if row["case"].startswith("dit-") and m == "E":
-                    assert not row["E/R"]  # E was measured before the compiled rerun.
-                    continue
-                if m != "R":
-                    assert math.isclose(
-                        float(row[m + "/R"]),
-                        float(row[m + "_ms"]) / float(row["R_ms"]),
-                        rel_tol=1e-8,
-                    )
-        if row["case"].startswith("dit-"):
-            run = reruns["main"][row["case"]]
-            assert float(row["C_ms"]) == float(run["C_ms"])
-            assert float(row["R_ms"]) == float(run["R_ms"])
-            assert float(row["C_GiB"]) * 1024 == float(run["C_MiB"])
-            assert float(row["R_GiB"]) * 1024 == float(run["R_MiB"])
-            assert "u.owned.pop(" in (folder / "compiled_rewrite.py").read_text()
-    assert oom == {("wan-49f-b10", "E")} | {(f"wan-49f-b{n}", k) for n in (12, 17) for k in "EC"}
-    # A release checkout should contain only the active DiT runtime and vendor code.
-    if (ROOT / "experiments/dit").is_dir():
-        runtime = json.loads((ROOT / "results/dit-runtime.json").read_text())
-        scripts = {
-            str(p.relative_to(ROOT))
-            for p in (ROOT / "experiments/dit").rglob("*.py")
-            if "vendor" not in p.parts
-        }
-        assert scripts == set(runtime) and len(runtime) == 7, scripts ^ set(runtime)
-        for name, digest in runtime.items():
-            path = ROOT / name
-            assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
-            compile(path.read_text(), str(path), "exec")
-    for name in ["SHA256SUMS", "EXTRA.sha256"]:
-        if not (ROOT / name).exists() and name != "SHA256SUMS":
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def inventory():
+    for file in ["SHA256SUMS", "EXTRA.sha256"]:
+        path = ROOT / file
+        if file == "EXTRA.sha256" and not path.exists():
             continue
-        for line in (ROOT / name).read_text().splitlines():
+        for line in path.read_text().splitlines():
             h, f = line.split("  ", 1)
-            assert hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == h, f
+            assert digest(ROOT / f) == h, f
+    inputs = tensor_inputs("wan") | tensor_inputs("dit")
+    assert len(inputs) == 26
+    for name, expected in inputs.items():
+        if (ROOT / name).exists() or (ROOT / "EXTRA.sha256").exists():
+            assert digest(ROOT / name) == expected, name
+
+
+def program(src, help_all):
+    code = src.read_text()
+    compile(code, str(src), "exec")
+    for node in ast.walk(ast.parse(code)):
+        if isinstance(node, ast.ImportFrom):
+            assert node.module not in ARMS.values()
+        if isinstance(node, ast.Import):
+            assert not any(a.name in ARMS.values() for a in node.names)
+    assert "prepare(__file__" in code or "prepare(\n" in code
+    if help_all:
+        subprocess.run([sys.executable, "-B", src, "--help"], check=True, stdout=subprocess.DEVNULL)
+
+
+def verify_case(row, entry, help_all):
+    case = row["case"]
+    folder = ROOT / "cases" / case
+    assert {p.stem for p in folder.glob("*.py")} == set(ARMS.values())
+    assert "".join(entry["timing_records"]) == "ECR"
+    assert entry["reference_key"].split("/")[0] == row["source"].split("/")[0]
+    available = []
+    for arm, stem in ARMS.items():
+        src = folder / (stem + ".py")
+        program(src, help_all)
+        err = float(row[arm + "_RMSE"])
+        assert math.isfinite(err) and err >= 0
+        ms, gib = row[arm + "_ms"], row[arm + "_GiB"]
+        if ms == "OOM":
+            assert gib == "OOM" and not row[arm + "/R"] and arm in row["staged"].split(",")
+        else:
+            available.append(arm)
+            assert 0 < float(ms) < math.inf and 0 < float(gib) < math.inf
+            if arm != "R":
+                if any(arm in k and "R" in k for k in entry["timing_records"]):
+                    assert math.isclose(
+                        float(row[arm + "/R"]), float(ms) / float(row["R_ms"]), rel_tol=1e-8
+                    )
+                else:
+                    assert not row[arm + "/R"]
+    assert [k for k, _ in commands(row, folder, False, False)] == ["prepare", *available]
+    for check in entry["program_checks"]:
+        runs = check["runs"]
+        assert set(runs) == set(ARMS) and len({d["init"] for d in runs.values()}) == 1
+        for arm, run in runs.items():
+            assert run["case"] == case and run["source"] == ARMS[arm] + ".py" and run["quick"]
+            if "source_sha256" in run:
+                assert run["source_sha256"] == digest(folder / run["source"])
+            assert all(math.isfinite(v) for v in run["loss"])
+        for arm in "ER":
+            delta = max(
+                abs(x - y) for x, y in zip(runs[arm]["loss"], runs["C"]["loss"], strict=True)
+            )
+            stats = check["checks"][arm + "_vs_C"]
+            assert stats["max_abs_loss_difference"] == delta
+            for name in ["weights", "state"]:
+                if name + "_digest_equal" in stats:
+                    assert stats[name + "_digest_equal"] == (runs[arm][name] == runs["C"][name])
+    if "deterministic" in entry:
+        d = entry["deterministic"]
+        assert math.isclose(d["C_ms"] / d["R_ms"], d["C/R"])
+        assert min(d["C_GiB"], d["R_GiB"]) > 0
+    for s in entry.get("state_checks", []):
+        assert 0 <= s["exact_updates"] <= s["updates"] == int(row["steps"])
+    if row["featured"] == "True":
+        assert any(q["runs"]["R"]["init"] == row["measured_init"] for q in entry["program_checks"])
+    return len(available)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--help-all", action="store_true", help="Also run --help in each isolated program"
+    )
+    args = parser.parse_args()
+    inventory()
+    with (ROOT / "matrix.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    cases = {r["case"] for r in rows}
+    assert len(rows) == len(cases) == 85
+    assert {p.name for p in (ROOT / "cases").iterdir() if p.is_dir()} == cases
+    families = {p.stem for p in (ROOT / "environments").glob("*.txt")}
+    assert len(families) == 6
+    for directory in ["experiments", "results"]:
+        assert {p.name for p in (ROOT / directory).iterdir() if p.is_dir()} == families
+    receipts = {}
+    for family in families:
+        folder = ROOT / "results" / family
+        assert {p.name for p in folder.iterdir()} == {"README.md", "validation.json"}
+        data = json.loads((folder / "validation.json").read_text())
+        assert data and not receipts.keys() & data.keys()
+        assert set(data) == {case for case in cases if case.startswith(family.split("-")[0] + "-")}
+        receipts.update(data)
+    assert set(receipts) == cases
+    pairs = sum(verify_case(r, receipts[r["case"]], args.help_all) for r in rows)
+    checks = [e["program_checks"] for e in receipts.values()]
+    assert (pairs, sum(map(len, checks)), sum(map(bool, checks))) == (250, 33, 25)
     print(
-        "Verified 85 configurations, 255 sources, 250 timing and memory pairs, 5 OOM entries and 255 weight errors."
+        f"Verified {len(rows)} configurations, {len(rows) * 3} programs, {pairs} time/peak pairs, {len(rows) * 3} weight errors and {sum(map(len, checks))} independent run groups."
     )
 
 

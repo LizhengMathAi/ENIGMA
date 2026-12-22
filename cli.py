@@ -60,13 +60,8 @@ def prepare(script, family, dit=False):
                 if key not in ("_", "SHLVL", "PWD", "OLDPWD"):
                     os.environ[key] = value
         sys.path[:0] = os.environ["PYTHONPATH"].split(":")
-    requested = a.init
-    if dit and requested == "official" and not Path(script).parent.name.startswith("dit-XL-"):
-        print(
-            "DiT publishes official weights for XL/2 only. Using seeded random initialization for this size.",
-            flush=True,
-        )
-        a.init = "random"
+    if dit and a.init == "official" and not Path(script).parent.name.startswith("dit-XL-"):
+        p.error("Official DiT weights require XL/2. Choose --init random or provide a checkpoint.")
     a.out = a.out.resolve()
     a.out.mkdir(parents=True, exist_ok=False)
     save(
@@ -75,7 +70,6 @@ def prepare(script, family, dit=False):
             case=Path(script).parent.name,
             source=Path(script).name,
             init=a.init,
-            requested_init=requested,
             quick=a.quick,
             gpu=os.environ["CUDA_VISIBLE_DEVICES"],
         ),

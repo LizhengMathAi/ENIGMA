@@ -104,6 +104,8 @@ def compare(paths):
             raise ValueError(f"Unmatched {key}")
     compared = {}
     for arm in "ER":
+        if arm not in rows or "C" not in rows:
+            continue
         a, b = rows[arm], rows["C"]
         compared[arm + "_vs_C"] = dict(
             max_abs_loss_difference=max(

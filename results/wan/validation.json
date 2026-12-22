@@ -1,0 +1,313 @@
+{
+  "wan-17f-b1": {
+    "reference_key": "wan-17-1",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": [
+      {
+        "runs": {
+          "E": {
+            "case": "wan-17f-b1",
+            "source": "baseline_eager.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "0",
+            "ms": 2197.2930265037576,
+            "peak_GiB": 11.678718566894531,
+            "loss": [
+              0.16136720776557922,
+              0.14381146430969238
+            ],
+            "inputs": "64e0b5a641585789b85aefdc2ff640daf47b951e03b2403e2ad07725f84068d5",
+            "max_rss_KiB": 9259128
+          },
+          "C": {
+            "case": "wan-17f-b1",
+            "source": "baseline_compiled.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "0",
+            "ms": 1603.3911429985892,
+            "peak_GiB": 11.359570980072021,
+            "loss": [
+              0.16125771403312683,
+              0.1437145620584488
+            ],
+            "inputs": "64e0b5a641585789b85aefdc2ff640daf47b951e03b2403e2ad07725f84068d5",
+            "max_rss_KiB": 9258628
+          },
+          "R": {
+            "case": "wan-17f-b1",
+            "source": "compiled_rewrite.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "0",
+            "ms": 1498.196762491716,
+            "peak_GiB": 11.225558757781982,
+            "loss": [
+              0.16125771403312683,
+              0.1437145620584488
+            ],
+            "inputs": "64e0b5a641585789b85aefdc2ff640daf47b951e03b2403e2ad07725f84068d5",
+            "max_rss_KiB": 9258796
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.00010949373245239258
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0
+          }
+        }
+      },
+      {
+        "runs": {
+          "E": {
+            "case": "wan-17f-b1",
+            "source": "baseline_eager.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "0",
+            "ms": 2202.4449275049847,
+            "peak_GiB": 11.678718566894531,
+            "loss": [
+              1.9573495388031006,
+              1.816720724105835
+            ],
+            "inputs": "64e0b5a641585789b85aefdc2ff640daf47b951e03b2403e2ad07725f84068d5",
+            "max_rss_KiB": 6411764
+          },
+          "C": {
+            "case": "wan-17f-b1",
+            "source": "baseline_compiled.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "0",
+            "ms": 1604.5410404913127,
+            "peak_GiB": 11.359570980072021,
+            "loss": [
+              1.9575680494308472,
+              1.816831350326538
+            ],
+            "inputs": "64e0b5a641585789b85aefdc2ff640daf47b951e03b2403e2ad07725f84068d5",
+            "max_rss_KiB": 6411520
+          },
+          "R": {
+            "case": "wan-17f-b1",
+            "source": "compiled_rewrite.py",
+            "init": "random",
+            "quick": true,
+            "gpu": "0",
+            "ms": 1497.6023445051396,
+            "peak_GiB": 11.225558757781982,
+            "loss": [
+              1.9575680494308472,
+              1.816831350326538
+            ],
+            "inputs": "64e0b5a641585789b85aefdc2ff640daf47b951e03b2403e2ad07725f84068d5",
+            "max_rss_KiB": 6412576
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.00021851062774658203
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "wan-33f-b1": {
+    "reference_key": "wan-33-1",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "wan-49f-b1": {
+    "reference_key": "wan-49-1",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": [
+      {
+        "runs": {
+          "E": {
+            "case": "wan-49f-b1",
+            "source": "baseline_eager.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 11301.074104500003,
+            "peak_GiB": 13.505702018737793,
+            "loss": [
+              0.13511255383491516,
+              0.15740151703357697
+            ],
+            "inputs": "4baccce577cc15ff3de4240f21122e1c9cdb9361cd8d3cc12a40ce945f883820",
+            "max_rss_KiB": 11631784
+          },
+          "C": {
+            "case": "wan-49f-b1",
+            "source": "baseline_compiled.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 12329.353213004651,
+            "peak_GiB": 12.680678844451904,
+            "loss": [
+              0.13499028980731964,
+              0.1574237048625946
+            ],
+            "inputs": "4baccce577cc15ff3de4240f21122e1c9cdb9361cd8d3cc12a40ce945f883820",
+            "max_rss_KiB": 11641152
+          },
+          "R": {
+            "case": "wan-49f-b1",
+            "source": "compiled_rewrite.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "3",
+            "ms": 9214.243608497782,
+            "peak_GiB": 13.683444499969482,
+            "loss": [
+              0.13499028980731964,
+              0.1574237048625946
+            ],
+            "inputs": "4baccce577cc15ff3de4240f21122e1c9cdb9361cd8d3cc12a40ce945f883820",
+            "max_rss_KiB": 11636892
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.00012226402759552002
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0
+          }
+        }
+      }
+    ]
+  },
+  "wan-49f-b2": {
+    "reference_key": "Wan2.1-1.3B",
+    "timing_records": {
+      "ECR": "three-modes-20261222/summary.json"
+    },
+    "program_checks": [
+      {
+        "runs": {
+          "E": {
+            "case": "wan-49f-b2",
+            "source": "baseline_eager.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "0",
+            "ms": 24152.163889506483,
+            "peak_GiB": 17.32544469833374,
+            "loss": [
+              0.24047961831092834,
+              0.25753679871559143
+            ],
+            "inputs": "7a16758d39fb2e57a17ec85578ec30a240aebc913788959b564b672837b1a542",
+            "weights": "79aed8f66a12183920df530529619428768d09012c2db660a507c00db8a97842",
+            "state": "c6eac803a102a0e84f54187e70b2824baed66be86be5416464c36013590c381f",
+            "max_rss_KiB": 11637664
+          },
+          "C": {
+            "case": "wan-49f-b2",
+            "source": "baseline_compiled.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "0",
+            "ms": 20077.063799006282,
+            "peak_GiB": 15.675398826599121,
+            "loss": [
+              0.24026480317115784,
+              0.25726836919784546
+            ],
+            "inputs": "7a16758d39fb2e57a17ec85578ec30a240aebc913788959b564b672837b1a542",
+            "weights": "af8167eb8ef638497737e07cbe9b6141ccdd21a1e332be28871bfab9fa7916c7",
+            "state": "30a7e5ac513f45cc5e0efa21507f588def94e1649790be5fe1b35831dacf6191",
+            "max_rss_KiB": 11641144
+          },
+          "R": {
+            "case": "wan-49f-b2",
+            "source": "compiled_rewrite.py",
+            "init": "official",
+            "quick": true,
+            "gpu": "0",
+            "ms": 12391.706819500541,
+            "peak_GiB": 6.372247695922852,
+            "loss": [
+              0.24026480317115784,
+              0.25726836919784546
+            ],
+            "inputs": "7a16758d39fb2e57a17ec85578ec30a240aebc913788959b564b672837b1a542",
+            "weights": "af8167eb8ef638497737e07cbe9b6141ccdd21a1e332be28871bfab9fa7916c7",
+            "state": "30a7e5ac513f45cc5e0efa21507f588def94e1649790be5fe1b35831dacf6191",
+            "max_rss_KiB": 26332160
+          }
+        },
+        "checks": {
+          "E_vs_C": {
+            "max_abs_loss_difference": 0.0002684295177459717,
+            "weights_digest_equal": false,
+            "state_digest_equal": false
+          },
+          "R_vs_C": {
+            "max_abs_loss_difference": 0.0,
+            "weights_digest_equal": true,
+            "state_digest_equal": true
+          }
+        }
+      }
+    ]
+  },
+  "wan-49f-b4": {
+    "reference_key": "wan-49-4",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "wan-49f-b7": {
+    "reference_key": "wan-49-7",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "wan-49f-b8": {
+    "reference_key": "wan-49-8",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "wan-49f-b10": {
+    "reference_key": "wan-49-10",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "wan-49f-b12": {
+    "reference_key": "wan-49-12",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  },
+  "wan-49f-b17": {
+    "reference_key": "wan-49-17",
+    "timing_records": {
+      "ECR": "ecr-grid-20261222/summary.json"
+    },
+    "program_checks": []
+  }
+}
