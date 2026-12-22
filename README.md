@@ -31,7 +31,7 @@ Measure one training update on a single NVIDIA RTX A6000. Each model page includ
 
 ## Reproduce a result
 
-Open a model page above and run its two commands from the repository root. Use a separate Python environment for each model. To inspect a run before installing GPU dependencies, choose a case ID from [matrix.csv](matrix.csv) and print its commands.
+Open a model page above and run its two commands from the repository root. The [guide](GUIDE.md#interpret-the-measurements) lists the exact timing windows. The default run writes weight and state checks to `comparison.json`. Use `--quick` for a smoke test only. Use a separate Python environment for each model. To inspect a run before installing GPU dependencies, choose a case ID from [matrix.csv](matrix.csv) and print its commands.
 
 ```bash
 python -B verify.py

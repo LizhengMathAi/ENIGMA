@@ -19,6 +19,6 @@ The [measurement table](matrix.csv) covers 85 configurations on a single RTX A60
 
 ## Verify the records
 
-Run `python -B verify.py --help-all` from either repository. In the Hugging Face repository, `python -B evidence/recompute.py` also checks all timing and peak entries and recomputes the 255 weight errors from the supplied records.
+Run `python -B verify.py --help-all` from either repository. In the Hugging Face repository, `python -B evidence/recompute.py` replays the same statistic and time window as the runner for every completed measurement, checks the five OOM records and recomputes 255 weight errors.
 
-Each `validation.json` is keyed by case ID. `timing_records` points into the Hub measurement archive, `reference_key` selects the numerical reference row and `program_checks` contains the independent runs. An empty list means that the case has no separate quick run. See the [reproduction guide](GUIDE.md) for the commands and metric definitions.
+Each `validation.json` is keyed by case ID. `timing_records` points into the Hub measurement archive, `reference_key` selects the numerical reference row and `program_checks` contains the independent runs. Source digests there identify the programs at measurement time. [SHA256SUMS](SHA256SUMS) covers the distributed programs, including post-timing checks. An empty list means that the case has no separate quick run. See the [reproduction guide](GUIDE.md) for the commands and metric definitions.

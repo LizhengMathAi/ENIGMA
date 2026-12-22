@@ -26,6 +26,8 @@ The runner reads `measured_init`, stages upstream files and launches E, C and R 
 
 The default cache is under `~/.cache/gradient-agent`. The upstream recipes may require authorization. GitHub checkouts retrieve the Wan and DiT inputs from Hugging Face. A full Hub snapshot includes these tensors. The loader checks the SHA-256 digests for [Wan](experiments/wan/full-p0-20261221/SHA256SUMS) and [DiT](experiments/dit/inputs/SHA256SUMS) before use. Download the large files themselves if your checkout contains Git LFS pointers.
 
+SAM 3 requires access to the official weights and the CUDA toolkit. On first use, `prepare.py` builds `writeback.so`, `transpose.so` and `residual.so` with `nvcc`. Set `CUDACXX=/path/to/nvcc` to select a compiler. The cache in `~/.cache/gradient-agent/sam3/enigma-cuda/` is keyed by GPU architecture, compiler version, flags and kernel sources.
+
 ## Inspect or replace one program
 
 Each configuration has separate entry points for the eager baseline (E), compiled baseline (C) and compiled rewrite (R). The programs share input preparation and low-level operators under [experiments/](experiments/). To run them directly, use the same initialization, GPU and options for each.
@@ -39,11 +41,27 @@ python -B "cases/$case_id/compiled_rewrite.py" --init official --out runs/R
 python -B compare.py --E runs/E --C runs/C --R runs/R
 ```
 
-Each directory contains `invocation.json` and `result.json`. The comparison checks case identity, initialization, recorded input digests and finite losses. It reports the largest absolute loss difference and compares available weight and state digests. The fields captured by each driver are listed in [compare.py](compare.py).
+Each directory contains `invocation.json` and `result.json`. The comparison requires matching cases, initial weights and input signatures, and finite losses. See `comparison.json` for the sampling window, reducer, sample count, peak allocation, loss differences and separate weight and state digest checks against C. A differing digest indicates a byte-level difference. Use the independent weight RMSE below to assess error magnitude. The fields captured by each driver are listed in [compare.py](compare.py).
 
 ## Interpret the measurements
 
-- **Time** is wall-clock milliseconds per training update. The compilation boundary, warmup and sampling window depend on the driver. Use the measured workload and inspect the raw steps for timing comparisons. Local summaries use the median of the samples read by `compare.py`. Compilation caches, audits and allocator state can affect reruns.
+The default runner uses the sampling windows below. Peak memory is the maximum allocation across the same selected steps. For grouped measurements it takes the largest group peak. The Hub's offline replay calls the same function in [compare.py](compare.py).
+
+| Model and configuration | Samples for each program | Reported time per update |
+|---|---|---|
+| Qwen3-8B, full and LoRA | Step 2 | Step 2 wall time |
+| DINOv2 | Two trajectories of two updates | Median of four times |
+| SAM 3 masks | Steps 4–7 in each of E/C/R, C/R/E and R/E/C | Mean of twelve times |
+| SAM 3 boxes | Steps 4–7 in one E/C/R run | Mean of four times |
+| Wan, 17 or 33 frames | Two pairs of updates | Median of the two pair means |
+| Wan, 49 frames, B2 | Two pairs of updates | Mean of four times |
+| Wan, 49 frames, all other batches | Step 2 | Step 2 wall time |
+| SmolVLA | Two rounds of four timed updates | Median of eight times |
+| DiT | Steps 5–7 after four warmups per group. E uses four groups and C/R use eight each. XL/2 BF16 256² B2 uses twelve for each program. | Median of group means |
+
+Use the default runner for SAM 3. It runs separate seven-step audits for E, C and R and checks their losses against the timing runs. For a direct three-program SAM 3 smoke test, pass `--quick` to all three sources. Quick runs include the audit and omit the speedup. Other quick runs may shorten the sampling window. Use only full runs for performance comparisons.
+
+- **Time** is wall-clock milliseconds per training update. Compilation caches and allocator state can affect reruns.
 - **Peak** is the maximum allocated GPU memory in GiB within the measurement window. An OOM cell marks the capacity limit on this device. Speedup is defined only for completed, matched timings.
 - **Weight RMSE** compares the final trainable parameters with an independent numerical reference. Sum squared differences in FP64, divide by the number of valid parameters times the trajectory count, then take the square root. Reference `64` uses FP64. Reference `32/64` uses FP32 model and gradient arithmetic with TF32 disabled and FP64 AdamW master weights and moments. A smaller error means closer agreement on that trajectory. These short checks do not measure convergence or task accuracy.
 

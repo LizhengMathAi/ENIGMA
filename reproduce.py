@@ -18,20 +18,29 @@ def commands(row, output, quick, skip_prepare):
     init = ["--init", row["measured_init"]]
     if not skip_prepare:
         yield "prepare", [sys.executable, "-B", ROOT / "prepare.py", case, *init]
-    for arm, source in ARMS.items():
+
+    def program(arm, subdir="", audit=False):
+        key = f"{arm}/{subdir}" if subdir else arm
+        return key, [
+            sys.executable,
+            "-B",
+            ROOT / "cases" / case / (ARMS[arm] + ".py"),
+            *init,
+            "--out",
+            output / key,
+            *(["--quick"] if quick or audit else []),
+        ]
+
+    for arm in ARMS:
         if row[arm + "_ms"] != "OOM":
-            yield (
-                arm,
-                [
-                    sys.executable,
-                    "-B",
-                    ROOT / "cases" / case / (source + ".py"),
-                    *init,
-                    "--out",
-                    output / arm,
-                    *(["--quick"] if quick else []),
-                ],
-            )
+            yield program(arm)
+    if not quick and case.startswith("sam3-"):
+        if case == "sam3-masks":
+            for index, order in enumerate(("CRE", "REC"), 1):
+                for arm in order:
+                    yield program(arm, f"rotation{index}")
+        for arm in ARMS:
+            yield program(arm, "audit", audit=True)
 
 
 def main():
@@ -78,8 +87,22 @@ def main():
     report["skipped_oom_on_a6000"] = skipped
     dest = output / "comparison.json"
     dest.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    if report["quick"]:
+        print("Quick check only. Run without --quick for a speed comparison.")
     for arm, r in report["runs"].items():
         print(f"{arm}  {r['ms']:.3f} ms   {r['peak_GiB']:.3f} GiB")
+    if "C/R" in report:
+        print(f"Compiled speedup {report['C/R']:.3f}x")
+    for pair, check in report["checks"].items():
+        print(
+            pair,
+            "maximum loss difference",
+            check["max_abs_loss_difference"],
+            "equal weights",
+            check["weights_digest_equal"],
+            "equal state",
+            check["state_digest_equal"],
+        )
     print(dest)
 
 

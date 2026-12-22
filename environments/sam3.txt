@@ -18,14 +18,14 @@ numpy==2.4.4
 omegaconf==2.3.0
 opencv-python==4.13.0.92
 orjson==3.13.0
-packaging==26.0
+packaging==25.0
 pandas==3.0.3
 pillow==12.2.0
 portalocker==4.5.0
 protobuf==7.37.1
 psutil==7.2.2
 pycocotools==2.0.11
-pyvers==0.2.3
+pyvers==0.1.0
 PyYAML==6.0.3
 regex==2026.5.9
 requests==2.34.2

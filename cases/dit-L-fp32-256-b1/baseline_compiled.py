@@ -66,6 +66,8 @@ with torch.cuda.stream(torch.cuda.Stream()):
             h.update(part.cpu().numpy())
         return h.hexdigest()
 
+    from signatures import tensors
+
     save(
         a.out / "result.json",
         dict(
@@ -73,6 +75,8 @@ with torch.cuda.stream(torch.cuda.Stream()):
             parameters=u.num,
             setup=cold,
             groups=rows,
+            inputs=[tensors(sample) for sample in samples],
+            steps=u.steps.tolist(),
             ms=statistics.median(r["ms"] for r in rows),
             peak=max(r["peak"] for r in rows),
             initial=digest(init),

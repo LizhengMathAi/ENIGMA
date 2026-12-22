@@ -9,6 +9,9 @@ from cli import prepare, save, LIB, CACHE
 options = prepare(__file__, "sam")
 sys.path[:0] = [str(LIB / "sam3/p4-20261222"), str(LIB / "sam3/p4-memory-20261222")]
 from types import SimpleNamespace
+from prepare import sam3_libraries
+
+os.environ["ENIGMA_SAM3_LIB"] = str(sam3_libraries())
 import memory, joint
 
 joint.install = memory.mixed

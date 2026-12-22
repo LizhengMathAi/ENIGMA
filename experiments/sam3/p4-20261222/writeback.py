@@ -15,7 +15,7 @@ def operation(wide):
     extra = {"near": 1, "twofold": 2, "hybrid": 3, "guard": 4, "reference": 5}
     library = "residual.so" if wide in extra else "writeback.so"
     mode = extra.get(wide, wide)
-    lib = c.CDLL(str(Path(os.environ["SAM3_CACHE"]) / library))
+    lib = c.CDLL(str(Path(os.environ["ENIGMA_SAM3_LIB"]) / library))
     update = lib.update
     update.argtypes = [c.POINTER(Item), c.c_int, c.POINTER(c.c_double), c.c_int, c.c_void_p, c.c_void_p]
     original = adam._multi_tensor_adam

@@ -40,9 +40,19 @@ if a.init == "random":
 out = a.out / "result.json"
 torch.compile = lambda fn, **kwargs: fn
 sys.path.insert(0, str(LIB / "wan/p0-capacity-20261221"))
-from capacity import run
+import capacity
 
-run(
+runner = capacity.Run
+
+
+def capture(*args, **kwargs):
+    global job
+    job = runner(*args, **kwargs)
+    return job
+
+
+capacity.Run = capture
+capacity.run(
     SimpleNamespace(
         tag="result",
         batch=7,
@@ -62,4 +72,9 @@ if "oom" in result:
         "Out of GPU memory. See result.json and the original capacity row in matrix.csv."
     )
 assert result["done"]
+from signatures import wan
+
+case = result["runs"][0]["case"] if "runs" in result else "T"
+result["signature"] = wan(job, case)
+save(out, result)
 assert torch._dynamo.utils.counters["stats"]["unique_graphs"] == 0

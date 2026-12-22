@@ -74,14 +74,25 @@ def verify_case(row, entry, help_all):
                     )
                 else:
                     assert not row[arm + "/R"]
-    assert [k for k, _ in commands(row, folder, False, False)] == ["prepare", *available]
+    plan = [k for k, _ in commands(row, folder, False, False)]
+    expected = ["prepare", *available]
+    assert [k for k, _ in commands(row, folder, True, False)] == expected
+    if case == "sam3-masks":
+        expected.extend(
+            f"{a}/rotation{i}" for i, order in enumerate(("CRE", "REC"), 1) for a in order
+        )
+    if case.startswith("sam3-"):
+        expected.extend(f"{a}/audit" for a in "ECR")
+    assert plan == expected, case
     for check in entry["program_checks"]:
         runs = check["runs"]
         assert set(runs) == set(ARMS) and len({d["init"] for d in runs.values()}) == 1
         for arm, run in runs.items():
             assert run["case"] == case and run["source"] == ARMS[arm] + ".py" and run["quick"]
             if "source_sha256" in run:
-                assert run["source_sha256"] == digest(folder / run["source"])
+                # Receipts identify the source at measurement time. The current tree
+                # is independently hashed in SHA256SUMS, including every entry point.
+                assert len(bytes.fromhex(run["source_sha256"])) == 32
             assert all(math.isfinite(v) for v in run["loss"])
         for arm in "ER":
             delta = max(

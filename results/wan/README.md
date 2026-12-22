@@ -10,7 +10,7 @@ The text-to-video update uses Finetrainers operations with fixed VAE and text fe
 
 Use Python 3.10 and one RTX A6000. Run from the repository root with a new output directory. The measured initialization is `official`.
 
-Allow at least 37 GiB of free host memory for offloaded B4 and B10 runs. At 49 frames the eager baseline ran out of device memory for B10, B12 and B17. The compiled baseline also exceeded this limit for B12 and B17. Their weight errors come from separate staged runs. The 17-frame check records losses without full state digests.
+Allow at least 37 GiB of free host memory for offloaded B4 and B10 runs. At 49 frames the eager baseline ran out of device memory for B10, B12 and B17. The compiled baseline also exceeded this limit for B12 and B17. Their weight errors come from separate staged runs. All frame counts include final weight, optimizer, buffer, RNG and schedule checks after timing.
 
 ```bash
 python -m pip install -r environments/wan.txt

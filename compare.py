@@ -1,4 +1,4 @@
-"""Compare the saved outputs from three independent processes. Never launch another mode."""
+"""Compare isolated programs using the per-case measurement windows in matrix.csv."""
 
 from pathlib import Path
 import hashlib
@@ -14,108 +14,229 @@ def digest(record):
     return hashlib.sha256(json.dumps(record, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
-def read(path):
-    meta = json.loads((path / "invocation.json").read_text())
-    data = json.loads((path / "result.json").read_text())
-    family = meta["case"].split("-")[0]
-    loss = []
-    initial = inputs = weights = state = None
-    if family == "dit":
-        times = [r["ms"] for r in data["groups"]]
-        peak = data["peak"]
-        initial, weights = data["initial"], data["weights"]
-        state = (data["m"], data["v"])
-        loss = [data["groups"][-1]["loss"]]
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def timing(case, arm, records, quick=False):
+    """One reducer shared by the released programs and the offline evidence replay."""
+    family = case.split("-")[0]
+    repeats = 1 if quick else 2
+    rotations = 3 if case == "sam3-masks" and not quick else 1
+    require(len(records) == rotations, f"{case}: expected {rotations} run(s) per arm")
+    data = records[0]
+    reduce = statistics.median
+    if family == "sam3":
+        require(all(d["ok"] and len(d["rows"]) == 7 for d in records), "Incomplete SAM 3 run")
+        selected = [s for d in records for s in d["rows"][3:7]]
+        times = [s["ms"] for s in selected]
+        peaks = [s["allocated"] for s in selected]
+        reduce = statistics.mean
+        window = f"steps 4-7, {rotations} rotation(s)"
     elif family == "qwen3":
-        assert not data.get("oom") and len(data["steps"]) == 2
-        initial, inputs = data["initial"], [r["ids"] for r in data["steps"]]
-        weights, state = data["state"]["weights"], data["state"]
-        times = [r["seconds"] * 1000 for r in data["steps"]]
-        peak = max(r["allocated"][0] for r in data["steps"])
-        loss = [sum(r["losses"]) for r in data["steps"]]
+        require(len(data["steps"]) == 2, "Qwen3 needs both updates")
+        final = data["steps"][1]
+        times = [final["seconds"] * 1000]
+        peaks = final["allocated"]
+        window = "step 2"
+    elif family == "wan":
+        if case == "wan-49f-b2":
+            require(
+                len(data["pairs"]) == repeats and all(len(p) == 2 for p in data["pairs"]),
+                "Incomplete Wan pairs",
+            )
+            steps = [s for pair in data["pairs"] for s in pair]
+            times = [s["seconds"] for s in steps]
+            peaks = [s["peak"] for s in steps]
+            reduce = statistics.mean
+            window = "all timed updates"
+        elif case.startswith("wan-49f-"):
+            steps = data["runs"][0]["steps"]
+            require(len(steps) == 2, "Wan needs both updates")
+            times = [1000 * steps[1]["seconds"]]
+            peaks = [steps[1]["peak"]]
+            window = "step 2"
+        else:
+            pairs = data["pairs"]
+            require(
+                len(pairs) == repeats and all(len(p) == 2 for p in pairs), "Incomplete Wan pairs"
+            )
+            times = [statistics.mean(s["ms"] for s in pair) for pair in pairs]
+            peaks = [s["peak"] for pair in pairs for s in pair]
+            window = "two-step means"
+    elif family == "dit":
+        groups = data["groups"]
+        count = 12 if case == "dit-XL-bf16-256-b2" else 4 if arm == "E" else 8
+        require(len(groups) == (1 if quick else count), "Incomplete DiT groups")
+        times = [g["ms"] for g in groups]
+        peaks = [g["peak"] for g in groups]
+        window = "three-step means after four warmups"
     elif family == "dinov2":
-        rows = [u for trial in data for u in trial["updates"]]
-        initial = [(d["initial"], d["frozen"]) for d in data]
-        inputs = [r["inputs"] for r in rows]
-        weights = [r["state"]["weights"] for r in rows]
-        state = [r["state"] for r in rows]
-        times = [r["ms"] for r in rows]
-        peak = max(r["allocated"] for r in rows)
-        loss = [r["logs"]["loss"] for r in rows]
-    elif family == "sam3":
-        assert data["ok"] and len(data["rows"]) == 7
-        rows = data["rows"]
-        if "initial" in data:
-            initial = data["initial"]["weights"]
-            inputs = [r["input"] for r in rows]
-            weights = [r["audit"]["weights"] for r in rows]
-            state = [r["audit"] for r in rows]
-        times = [r["ms"] for r in rows[2:]]
-        peak = max(r["allocated"] for r in rows[2:])
-        loss = [r["loss"] for r in rows]
+        require(
+            len(data) == repeats and all(len(d["updates"]) == 2 for d in data),
+            "Incomplete DINOv2 trajectories",
+        )
+        steps = [s for d in data for s in d["updates"]]
+        times = [s["ms"] for s in steps]
+        peaks = [s["allocated"] for s in steps]
+        window = "all timed updates"
     elif family == "smolvla":
-        rows = data["rounds"]
-        initial = rows[0]["initial"]
-        checks = rows[0]["checks"]
-        weights = [x["trainable"] for x in checks]
-        state = [(x["optimizer"], x["scheduler"]) for x in checks]
-        loss = [x["stats"]["loss"] for x in checks]
-        if "timings_ms" in rows[0]:
-            inputs = rows[0]["input_hashes"]
-            times = [v for r in rows for v in r["timings_ms"]]
-            peak = max(v for r in rows for v in r["peak_allocated"])
+        rounds = data["rounds"]
+        require(len(rounds) == repeats, "Incomplete SmolVLA rounds")
+        if "timings_ms" in rounds[0]:
+            times = [t for d in rounds for t in d["timings_ms"]]
+            peaks = [v for d in rounds for v in d["peak_allocated"]]
         else:
-            inputs = data["inputs"]
-            timed = [s for r in rows for s in r["timing"]]
-            times = [r["ms"] for r in timed]
-            peak = max(r["allocated"] if "allocated" in r else r["peak"] for r in timed)
+            steps = [s for d in rounds for s in d["timing"]]
+            times = [s["ms"] for s in steps]
+            peaks = [s["allocated"] for s in steps]
+        require(len(times) == len(peaks) == 4 * repeats, "Incomplete SmolVLA timings")
+        window = "all timed updates"
     else:
-        if "oom" in data:
-            raise ValueError("OOM. Timing comparisons require three completed runs.")
-        if "pairs" in data:
-            rows = [x for g in data["pairs"] for x in g]
+        raise ValueError(f"Unknown case {case}")
+    require(
+        times and peaks and all(math.isfinite(t) and t > 0 for t in [*times, *peaks]),
+        "Invalid measurement",
+    )
+    ms = reduce(times)
+    if case == "wan-49f-b2":
+        ms *= 1000
+    return dict(
+        ms=ms,
+        peak_GiB=max(peaks) / 2**30,
+        samples=len(times),
+        statistic=reduce.__name__ if len(times) > 1 else "single",
+        window=window,
+    )
+
+
+def load(path):
+    return json.loads((path / "invocation.json").read_text()), json.loads(
+        (path / "result.json").read_text()
+    )
+
+
+def read(path):
+    meta, data = load(path)
+    case = meta["case"]
+    family = case.split("-")[0]
+    arm = next(key for key, stem in ARMS.items() if meta["source"] == stem + ".py")
+    records = [data]
+    if family == "dit":
+        initial = data["initial"]
+        inputs = data["inputs"]
+        require(len(inputs) == 7 and set(data["steps"]) == {7}, "Incomplete DiT trajectory")
+        weights = data["weights"]
+        state = (data["m"], data["v"], data["steps"])
+        loss = [r["loss"] for r in data["groups"]]
+    elif family == "qwen3":
+        initial = data["initial"]
+        inputs = [s["ids"] for s in data["steps"]]
+        weights, state = data["state"]["weights"], data["state"]
+        loss = [sum(s["losses"]) for s in data["steps"]]
+    elif family == "dinov2":
+        rows = [s for d in data for s in d["updates"]]
+        initial = [(d["initial"], d["frozen"]) for d in data]
+        inputs = [s["inputs"] for s in rows]
+        weights = [s["state"]["weights"] for s in rows]
+        state = [s["state"] for s in rows]
+        loss = [s["logs"]["loss"] for s in rows]
+    elif family == "sam3":
+        audit = data
+        if not meta["quick"]:
+            if not (path / "audit/result.json").is_file():
+                raise ValueError(
+                    "Use reproduce.py for the complete SAM 3 timing and state audit, or run all three sources with --quick."
+                )
+            if case == "sam3-masks":
+                for index in (1, 2):
+                    info, run = load(path / f"rotation{index}")
+                    require(info == meta, "Mismatched SAM 3 rotation")
+                    records.append(run)
+            info, audit = load(path / "audit")
+            require(info == dict(meta, quick=True), "Mismatched SAM 3 audit")
+        require(
+            audit["ok"] and audit["args"]["audit"] and len(audit["rows"]) == 7,
+            "Missing SAM 3 state audit",
+        )
+        loss = [s["loss"] for s in audit["rows"]]
+        for run in records:
+            require(run["args"]["audit"] == meta["quick"], "SAM 3 timing mixed with an audit")
+            require(
+                all(run[k] == audit[k] for k in ("weight_sha256", "rev", "nparams")),
+                "Unmatched SAM 3 model",
+            )
+            require([s["loss"] for s in run["rows"]] == loss, "SAM 3 audit and timed losses differ")
+        initial = audit["initial"]["weights"]
+        inputs = [s["input"] for s in audit["rows"]]
+        state = [s["audit"] for s in audit["rows"]]
+        weights = [s["weights"] for s in state]
+    elif family == "smolvla":
+        rounds = data["rounds"]
+        initial = [r["initial"] for r in rounds]
+        checks = [x for r in rounds for x in r["checks"]]
+        require(checks, "Missing policy checks")
+        weights = [x["trainable"] for x in checks]
+        state = [
+            {k: x[k] for k in ("optimizer", "scheduler", "frozen", "buffers", "groups", "rng")}
+            for x in checks
+        ]
+        loss = [x["stats"]["loss"] for x in checks]
+        if "timings_ms" in rounds[0]:
+            inputs = [r["input_hashes"] for r in rounds]
         else:
-            rows = data["runs"][0]["steps"]
-        times = [x["ms"] if "ms" in x else x["seconds"] * 1000 for x in rows]
-        peak = max(x["peak"] for x in rows)
-        inputs = [x["sigma"] for x in rows]
-        if "audit" in rows[-1]:
-            state = rows[-1]["audit"]
-            weights = state["W"]
+            inputs = (data["inputs"], data["images"])
+    else:
+        if data.get("oom"):
+            raise ValueError("Out of memory during measurement")
+        rows = (
+            [x for g in data["pairs"] for x in g] if "pairs" in data else data["runs"][0]["steps"]
+        )
+        sig = data["signature"]
+        initial = sig["initial"]
+        inputs = (sig["inputs"], [x["sigma"] for x in rows])
+        state = sig["final"]
+        weights = state["W"]
         loss = [x["loss"] for x in rows]
-    assert loss and all(math.isfinite(x) for x in loss) and all(x > 0 for x in times)
+    require(loss and all(math.isfinite(x) for x in loss), "Invalid loss")
     fields = dict(initial=initial, inputs=inputs, weights=weights, state=state)
+    require(all(fields.values()), f"Missing signatures for {case}")
     return dict(
         **meta,
-        ms=statistics.median(times),
-        peak_GiB=peak / 2**30,
+        **timing(case, arm, records, meta["quick"]),
         loss=loss,
-        **{k: digest(v) for k, v in fields.items() if v is not None},
+        **{k: digest(v) for k, v in fields.items()},
     )
 
 
 def compare(paths):
-    rows = {arm: read(path) for arm, path in paths.items()}
-    for k, v in rows.items():
-        if v["source"] != ARMS[k] + ".py":
-            raise ValueError(f"Unexpected source for {k}")
-    for key in ["case", "init", "quick", "initial", "inputs"]:
-        if len({r.get(key) for r in rows.values()}) != 1:
-            raise ValueError(f"Unmatched {key}")
-    compared = {}
+    runs = {arm: read(path) for arm, path in paths.items()}
+    for k, v in runs.items():
+        require(v["source"] == ARMS[k] + ".py", f"Unexpected program for {k}")
+    for key in ("case", "init", "gpu", "quick", "initial", "inputs"):
+        require(len({r[key] for r in runs.values()}) == 1, f"Unmatched {key}")
+    first = next(iter(runs.values()))
+    checks = {}
     for arm in "ER":
-        if arm not in rows or "C" not in rows:
+        if arm not in runs or "C" not in runs:
             continue
-        a, b = rows[arm], rows["C"]
-        compared[arm + "_vs_C"] = dict(
-            max_abs_loss_difference=max(
-                abs(x - y) for x, y in zip(a["loss"], b["loss"], strict=True)
-            ),
+        a, b = runs[arm], runs["C"]
+        x, y = a["loss"], b["loss"]
+        if first["case"].startswith("dit-"):
+            # Group counts differ for the separately timed eager session.
+            x, y = x[-1:], y[-1:]
+        checks[arm + "_vs_C"] = dict(
+            max_abs_loss_difference=max(abs(u - v) for u, v in zip(x, y, strict=True)),
             **{
-                k + "_digest_equal": a[k] == b[k] for k in ["weights", "state"] if k in a and k in b
+                name + "_digest_equal": a[name] == b[name]
+                for name in ("initial", "inputs", "weights", "state")
             },
         )
-    return dict(runs=rows, checks=compared)
+    result = dict(runs=runs, checks=checks, quick=first["quick"])
+    if not first["quick"] and "C" in runs and "R" in runs:
+        result["C/R"] = runs["C"]["ms"] / runs["R"]["ms"]
+    return result
 
 
 if __name__ == "__main__":

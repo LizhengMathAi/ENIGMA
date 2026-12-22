@@ -10,7 +10,7 @@ import torch.nn.functional as F
 
 @lru_cache
 def setup(device):
-    lib = ct.CDLL(str(Path(os.environ["SAM3_CACHE"]) / "transpose.so"))
+    lib = ct.CDLL(str(Path(os.environ["ENIGMA_SAM3_LIB"]) / "transpose.so"))
     lib.backward.argtypes = [ct.c_void_p] * 4 + [ct.c_int, ct.c_void_p]
     s, p = 1008, 288
     z = ((torch.arange(s, dtype=torch.float32) + 0.5) * (p / s) - 0.5).clamp_min(0)

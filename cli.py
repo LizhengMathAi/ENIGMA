@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import argparse
+import hashlib
 import os
 import sys
 import json
@@ -69,6 +70,7 @@ def prepare(script, family, dit=False):
         dict(
             case=Path(script).parent.name,
             source=Path(script).name,
+            source_sha256=hashlib.sha256(Path(script).read_bytes()).hexdigest(),
             init=a.init,
             quick=a.quick,
             gpu=os.environ["CUDA_VISIBLE_DEVICES"],

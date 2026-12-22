@@ -55,4 +55,9 @@ if "oom" in result:
         "Out of GPU memory. See result.json and the original capacity row in matrix.csv."
     )
 assert result["done"]
+from signatures import wan
+
+case = result["runs"][0]["case"] if "runs" in result else "T"
+result["signature"] = wan(job, case)
+save(out, result)
 assert torch._dynamo.utils.counters["stats"]["unique_graphs"] == 0

@@ -99,6 +99,36 @@ def dit_checkpoint(side, cache):
     print(filename, sha(dst))
 
 
+def sam3_libraries():
+    """Compile the CUDA entry points once per architecture, compiler and source revision."""
+    import tempfile
+    import torch
+
+    root = Path(os.environ.get("SAM3_CACHE", CACHE / "sam3"))
+    src = LIB / FOLDERS["sam3"]
+    compiler = os.environ.get("CUDACXX") or shutil.which("nvcc")
+    if not compiler:
+        raise RuntimeError("SAM 3 needs nvcc on PATH or CUDACXX=/path/to/nvcc")
+    major, minor = torch.cuda.get_device_capability()
+    flags = ["-O3", "-shared", "-Xcompiler", "-fPIC", f"-arch=sm_{major}{minor}"]
+    units = {"writeback": "writeback", "inverse": "transpose", "residual": "residual"}
+    key = hashlib.sha256(subprocess.check_output([compiler, "--version"]))
+    key.update(repr(flags).encode())
+    for name in units:
+        key.update((src / (name + ".cu")).read_bytes())
+    target = root / "enigma-cuda" / key.hexdigest()
+    target.mkdir(parents=True, exist_ok=True)
+    for name, output in units.items():
+        so = target / (output + ".so")
+        if so.is_file():
+            continue
+        with tempfile.TemporaryDirectory(dir=target) as scratch:
+            temp = Path(scratch) / so.name
+            subprocess.run([compiler, *flags, src / (name + ".cu"), "-o", temp], check=True)
+            temp.replace(so)
+    return target
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("case")
@@ -137,6 +167,7 @@ def main():
     args = []
     if family == "sam3":
         os.environ.setdefault("SAM3_CACHE", str(CACHE / "sam3"))
+        sam3_libraries()
         if init == "official":
             args = ["--weights"]
     if family == "smolvla" and init == "random":

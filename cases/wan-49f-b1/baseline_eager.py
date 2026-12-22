@@ -42,7 +42,14 @@ torch.compile = lambda fn, **kwargs: fn
 sys.path.insert(0, str(LIB / "wan/p0-adjoint-20261221"))
 import batch, route
 
-batch.Run = route.Routed
+
+def capture(*args, **kwargs):
+    global job
+    job = route.Routed(*args, **kwargs)
+    return job
+
+
+batch.Run = capture
 batch.one = route.measure
 batch.single(
     SimpleNamespace(
@@ -67,4 +74,9 @@ if "oom" in result:
         "Out of GPU memory. See result.json and the original capacity row in matrix.csv."
     )
 assert result["done"]
+from signatures import wan
+
+case = result["runs"][0]["case"] if "runs" in result else "T"
+result["signature"] = wan(job, case)
+save(out, result)
 assert torch._dynamo.utils.counters["stats"]["unique_graphs"] == 0

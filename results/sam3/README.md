@@ -10,7 +10,7 @@ The official SAM 3 Hydra Trainer uses the Roboflow recipe and the dogs-jump inpu
 
 Use Python 3.12 and one RTX A6000. Run from the repository root with a new output directory. The measured initialization is `official`.
 
-Obtain access to facebook/sam3 and authenticate with Hugging Face before running the official initialization. The quick check enables additional state audits. Use the full run to measure time.
+Obtain access to facebook/sam3 and authenticate with Hugging Face before running the official initialization. The runner builds three CUDA libraries with nvcc and validates weights and optimizer state in separate processes. Masks use three timing orders and boxes use one. See the [guide](../../GUIDE.md) for the sampling windows.
 
 ```bash
 python -m pip install -r environments/sam3.txt
