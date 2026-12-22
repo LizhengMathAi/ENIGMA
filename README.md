@@ -9,7 +9,7 @@ tags:
 
 **E**quivalent but **N**on-**I**somorphic Computational **G**raphs for **M**odel Training **A**cceleration
 
-Compare three implementations of a single-device training update on an NVIDIA RTX A6000. Each [configuration](matrix.csv) has three directly executable Python sources. Start with [DINOv2 at 2048²](cases/dinov2-strict-2048/) or [DiT-XL/2](cases/dit-XL-bf16-256-b2/). The repository distributes training code and measurements. Obtain model weights from their upstream providers.
+Compare three implementations of a single-device training update on an NVIDIA RTX A6000. Each [configuration](CASES.md) has three directly executable Python sources. Start with [DINOv2 at 2048²](cases/dinov2-strict-2048/) or [DiT-XL/2](cases/dit-XL-bf16-256-b2/). The repository distributes training code and measurements. Obtain model weights from their upstream providers.
 
 [Source repository](https://github.com/LizhengMathAi/ENIGMA) · [Companion archive](https://huggingface.co/UniversalAlgorithmic/ENIGMA) · [Setup and measurement notes](GUIDE.md)
 
@@ -33,7 +33,7 @@ Use a new output directory per process. Omit `--quick` to run the longer protoco
 
 ## Nine featured comparisons
 
-The speed ratio divides compiled baseline time by compiled rewrite time. These are archived short trajectories on the same GPU model. The [full matrix](matrix.csv) includes 85 configurations, 250 completed timing and memory pairs, five capacity failures, and 255 final trainable-weight RMSE measurements. See [the numerical references](results/px-reference-errors.csv) and the [quick validation receipts](results/quick-check.json) for separate evidence.
+The speed ratio divides compiled baseline time by compiled rewrite time. These are archived short trajectories on the same GPU model. The [full matrix](matrix.csv) includes 85 configurations, 250 completed timing and memory pairs, five capacity failures, and 255 final trainable-weight RMSE measurements. See [the numerical references](results/px-reference-errors.csv) and the [quick validation results](VALIDATION.md) for separate evidence.
 
 | Model and update | Workload | C / R |
 |---|---|---:|

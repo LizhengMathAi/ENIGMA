@@ -39,3 +39,22 @@ Each RMSE compares all updated trainable parameters to the same reference for th
 The quick check confirms that isolated programs execute. It can reduce repetitions or enable expensive state hashing, especially on SAM 3. Its durations include whatever cold starts and audit work the driver records. Use the archived warm measurements for the table. Compare raw step records across repeated runs on an idle card for a new benchmark. The new sources isolate each arm, so allocator history, compilation caches and timings can differ from the historical interleaved run. The comparison tool reports finite losses, matching input or initialization digests where captured and exact state comparisons where available. Floating-point differences are possible even on a strict route. Digest inequality alone does not quantify error. The separate high-precision reference jobs are outside the three timed sources.
 
 The Hub companion adds the two original figure PDFs, 26 input tensors, and a ZIP of per-run JSON evidence. Its records index includes original and distributed digests for any path redactions. Run `python -B verify.py --help-all` to check the inventory and every CLI without initializing CUDA. Upstream code, data and weights remain subject to their respective terms.
+
+## Rebuild the numerical table
+
+From the companion archive root, run `python -B evidence/recompute.py` on CPU to aggregate the stored errors and check all 255 numbers in the matrix. For inspection or further experiments, `python -B evidence/recompute.py --extract /path/to/new/workspace` also unpacks the pinned reference programs, inputs and measurements. The CPU check verifies the stored calculations without rerunning the high-precision models.
+
+The extracted `experiments/high-precision-20261222` and `experiments/rmse-grid-20261222` contain the original reference methods. The shell launchers assume all corresponding upstream assets and Python environments have already been restored. Set `DIFFUSION_PY`, `VISION_PY` and `QWEN_PY` to the appropriate interpreters. On the original machine DINOv2, SAM 3 and SmolVLA used one vision environment with family-specific package overlays. For separate environments select the matching vision interpreter per job. The following spot check uses one RTX A6000 for a fresh FP64 comparison. Run from the extracted workspace and choose a separate, empty scratch location.
+
+```bash
+export DIFFUSION_PY="$(command -v python)"
+bash experiments/rmse-grid-20261222/rerun.sh /path/to/new/scratch 0 --jobs dit-S-bf16-256-2
+```
+
+A full numerical remeasurement is a separate, resource-intensive experiment. Several references use two GPUs. Some capacity rows also stage tensors on host or disk. The training entry points stay single-device.
+
+## Validation scope
+
+The quick-check file groups runs by case and initialization request. For each arm, `archive_equal` compares the new outputs to the same arm's original evidence when initialization and evidence permit. Empty entries mean that no corresponding archival check was possible. Separate `R_vs_C` and `E_vs_C` checks compare modes within the new run. A checksum of optimizer state on one model may cover a different set of fields than on another. Inspect `compare.py` for the selected fields. Wan 17-frame runs save steps and loss only. DiT's archived timed groups expose loss, while the new runs also hash weights and moments.
+
+Native DINOv2 baselines retain the original nondeterministic execution setting. At 2048², two independent runs from the same input and initial hashes produced different weight digests. Use the recorded absolute loss differences and trajectory RMSE alongside the hash checks. No deterministic substitution was made. Timings in the quick-check file describe a short diagnostic run, including audits where requested. They do not supersede the archived figures.
