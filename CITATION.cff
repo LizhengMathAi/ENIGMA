@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use ENIGMA, please cite the accompanying manuscript."
+message: "If you use ENIGMA, please cite our paper."
 type: software
 title: "ENIGMA: Training update implementations and benchmarks"
 authors:
@@ -13,7 +13,7 @@ repository-code: "https://github.com/LizhengMathAi/ENIGMA"
 url: "https://huggingface.co/UniversalAlgorithmic/ENIGMA"
 license: MIT
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "ENIGMA: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration"
   authors:
     - family-names: Li
@@ -23,5 +23,4 @@ preferred-citation:
     - family-names: Gu
       given-names: Huanying Helen
   year: 2026
-  status: submitted
   url: "https://github.com/LizhengMathAi/ENIGMA"

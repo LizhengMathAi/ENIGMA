@@ -92,14 +92,13 @@ Both repositories distribute training programs. Model checkpoints come from upst
 
 ## Citation
 
-We have submitted the manuscript to arXiv and are awaiting moderation. If you use ENIGMA in your research, please cite the manuscript. [Machine-readable citation](CITATION.cff)
+If you use ENIGMA in your research, please cite our paper. [Machine-readable citation](CITATION.cff)
 
 ```bibtex
-@unpublished{li2026enigma,
+@misc{li2026enigma,
   title  = {{ENIGMA}: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration},
   author = {Li, Zheng and Cheng, Jerry and Gu, Huanying Helen},
   year   = {2026},
-  note   = {Manuscript submitted to arXiv},
   url    = {https://github.com/LizhengMathAi/ENIGMA}
 }
 ```
