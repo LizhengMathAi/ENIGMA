@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use ENIGMA, please cite the accompanying preprint."
+message: "If you use ENIGMA, please cite the accompanying manuscript."
 type: software
 title: "ENIGMA: Training update implementations and benchmarks"
 authors:
@@ -23,5 +23,5 @@ preferred-citation:
     - family-names: Gu
       given-names: Huanying Helen
   year: 2026
-  status: preprint
+  status: submitted
   url: "https://github.com/LizhengMathAi/ENIGMA"

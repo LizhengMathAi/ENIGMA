@@ -27,7 +27,9 @@ tags:
   <a href="https://github.com/LizhengMathAi/ENIGMA/blob/main/THIRD_PARTY_NOTICES.md"><img alt="MIT for ENIGMA code and third-party terms" src="https://img.shields.io/badge/ENIGMA_code-MIT-5850a1?style=flat-square"></a>
 </p>
 
-**How much faster can a training step run if we change the computation graph?** ENIGMA treats the entire update as one mathematical expression, from the preprocessed batch and current state to the next weights, optimizer moments and other persistent state. Ten claims guide an LLM in finding equivalent graphs that change how operations are combined, ordered and stored.
+**We built ENIGMA to help university students and researchers run large-model experiments that would otherwise exceed their GPU memory or compute budgets.**
+
+How much faster can a training step run if we change the computation graph? ENIGMA treats the entire update as one mathematical expression, from the preprocessed batch and current state to the next weights, optimizer moments and other persistent state. Ten claims guide an LLM in finding equivalent graphs that change how operations are combined, ordered and stored.
 
 On one **RTX A6000**, the rewrites achieved a **1.408× median speedup** over compiled baselines across 83 matched comparisons. Peak GPU allocation fell in 55 of them. Two more [Wan workloads](results/wan/README.md) fit only after rewriting.
 
@@ -90,14 +92,14 @@ Both repositories distribute training programs. Model checkpoints come from upst
 
 ## Citation
 
-If you use ENIGMA in your research, please cite the accompanying preprint. [Machine-readable citation](CITATION.cff)
+We have submitted the manuscript to arXiv and are awaiting moderation. If you use ENIGMA in your research, please cite the manuscript. [Machine-readable citation](CITATION.cff)
 
 ```bibtex
 @unpublished{li2026enigma,
   title  = {{ENIGMA}: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration},
   author = {Li, Zheng and Cheng, Jerry and Gu, Huanying Helen},
   year   = {2026},
-  note   = {Preprint},
+  note   = {Manuscript submitted to arXiv},
   url    = {https://github.com/LizhengMathAi/ENIGMA}
 }
 ```
