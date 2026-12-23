@@ -7,7 +7,9 @@
 
 **We built ENIGMA to help university students and researchers run large-model experiments that would otherwise exceed their GPU memory or compute budgets.**
 
-How much faster can a training step run if we change the computation graph? ENIGMA treats the entire update as one mathematical expression, from the preprocessed batch and current state to the next weights, optimizer moments and other persistent state. Ten claims guide an LLM in finding equivalent graphs that change how operations are combined, ordered and stored.
+How much faster can a training step run if we change the computation graph? ENIGMA treats the entire update as one mathematical expression, from the preprocessed batch and current state to the next weights, optimizer moments and other persistent state.
+
+*A model can learn without ever making a prediction. Doing more computation can make training both faster and more numerically accurate.*
 
 On one **RTX A6000**, the rewrites achieved a **1.408× median speedup** over compiled baselines across 83 matched comparisons. Peak GPU allocation fell in 55 of them. Two more [Wan workloads](results/wan/README.md) fit only after rewriting.
 
