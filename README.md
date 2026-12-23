@@ -1,30 +1,8 @@
----
-license: mit
-tags:
-  - training
-  - pytorch
-  - triton
-  - benchmarking
-  - training-acceleration
----
 <h1 align="center">ENIGMA</h1>
 
 <p align="center">
   <strong>Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration</strong><br>
   <em>LLM-Guided Optimization of Step Time, Peak Memory, and Numerical Error</em>
-</p>
-
-<p align="center">
-  Zheng Li &nbsp; · &nbsp; Jerry Cheng &nbsp; · &nbsp; Huanying Helen Gu<br>
-  Department of Computer Science, New York Institute of Technology
-</p>
-
-<p align="center">
-  <a href="https://github.com/LizhengMathAi/ENIGMA/blob/main/GUIDE.md"><img alt="Reproduce a training step" src="https://img.shields.io/badge/Reproduce-a_training_step-0969da?style=flat-square"></a>
-  <a href="https://github.com/LizhengMathAi/ENIGMA"><img alt="GitHub source code" src="https://img.shields.io/badge/GitHub-Code-24292f?style=flat-square&amp;logo=github"></a>
-  <a href="https://huggingface.co/UniversalAlgorithmic/ENIGMA/tree/main"><img alt="Hugging Face inputs and evidence" src="https://img.shields.io/badge/Hugging_Face-Inputs_%26_evidence-ffd21e?style=flat-square&amp;logo=huggingface"></a>
-  <a href="https://github.com/LizhengMathAi/ENIGMA/blob/main/matrix.csv"><img alt="Browse all 85 configurations" src="https://img.shields.io/badge/Results-85_cases-087f75?style=flat-square"></a>
-  <a href="https://github.com/LizhengMathAi/ENIGMA/blob/main/THIRD_PARTY_NOTICES.md"><img alt="MIT for ENIGMA code and third-party terms" src="https://img.shields.io/badge/ENIGMA_code-MIT-5850a1?style=flat-square"></a>
 </p>
 
 **We built ENIGMA to help university students and researchers run large-model experiments that would otherwise exceed their GPU memory or compute budgets.**
@@ -36,6 +14,13 @@ On one **RTX A6000**, the rewrites achieved a **1.408× median speedup** over co
 This paper companion provides three runnable programs per case across six model families. [Run a case](GUIDE.md) · [Check numerical agreement](VALIDATION.md) · [Browse the measurements](matrix.csv) · [View the time and memory plots](https://huggingface.co/UniversalAlgorithmic/ENIGMA/blob/main/evidence/px-time-memory.pdf)
 
 ## Featured results
+
+<p align="center">
+  <a href="assets/radar-step-time.svg"><img width="410" src="assets/radar-step-time.svg" alt="Step time across nine workloads. All nine rewrites take less time than the compiled baseline."></a>
+  <a href="assets/radar-peak-memory.svg"><img width="410" src="assets/radar-peak-memory.svg" alt="Peak GPU allocation across nine workloads. DINOv2 mixed uses 14.3% of the compiled baseline at 2048 × 2048."></a>
+</p>
+
+Each axis compares one row below against its compiled baseline (100%). The blue and green numbers show the eager baseline and the rewrite, respectively. Each ring adds 25 percentage points. **Closer to the center is better.**
 
 **E** runs the eager baseline, **C** compiles the baseline and **R** compiles the rewritten update. Speedup is C time divided by R time. Peak memory measures GPU allocations during the timed window.
 

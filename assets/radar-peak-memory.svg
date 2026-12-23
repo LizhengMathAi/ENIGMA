@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-labelledby="title description">
+<title id="title">Peak GPU memory relative to the compiled baseline</title>
+<desc id="description">Each ring adds 25 percentage points. The compiled baseline is 100%. Lower is better.</desc>
+<rect x="1" y="1" width="518" height="518" rx="15" fill="white" stroke="#d3dfe8" stroke-width="2"/>
+<g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" fill="#142f4a" font-size="16">
+<text x="260" y="33" font-size="23" font-weight="bold">Peak GPU memory</text>
+<g fill="none" stroke="#cfdae4" stroke-width="1.3">
+<circle cx="260" cy="298" r="27"/>
+<circle cx="260" cy="298" r="54"/>
+<circle cx="260" cy="298" r="81"/>
+<circle cx="260" cy="298" r="108"/>
+<circle cx="260" cy="298" r="135"/>
+<path d="M260 298 l0.00 -135.00"/>
+<path d="M260 298 l86.78 -103.42"/>
+<path d="M260 298 l132.95 -23.44"/>
+<path d="M260 298 l116.91 67.50"/>
+<path d="M260 298 l46.17 126.86"/>
+<path d="M260 298 l-46.17 126.86"/>
+<path d="M260 298 l-116.91 67.50"/>
+<path d="M260 298 l-132.95 -23.44"/>
+<path d="M260 298 l-86.78 -103.42"/>
+</g>
+<polygon points="260.00,190.00 329.42,215.27 366.54,279.21 353.53,352.00 296.94,399.49 221.70,403.22 156.63,357.68 153.64,279.25 190.64,215.34" stroke="#527fab" fill="#527fab" stroke-linejoin="round" stroke-width="4" fill-opacity=".06"/>
+<path d="M54 58h34" stroke="#527fab" stroke-width="4" fill-opacity=".06"/>
+<text x="95" y="64" text-anchor="start" fill="#527fab" font-weight="bold">Eager</text>
+<g transform="translate(260.00,190.00)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<g transform="translate(329.42,215.27)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<g transform="translate(366.54,279.21)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<g transform="translate(353.53,352.00)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<g transform="translate(296.94,399.49)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<g transform="translate(221.70,403.22)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<g transform="translate(156.63,357.68)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<g transform="translate(153.64,279.25)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<g transform="translate(190.64,215.34)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<g transform="translate(71,58)"><circle r="6" stroke="#527fab" fill="white" stroke-width="2.5"/></g>
+<polygon points="260.00,190.00 329.42,215.27 366.36,279.25 353.53,352.00 296.94,399.49 223.06,399.49 166.47,352.00 153.64,279.25 190.58,215.27" stroke="#233f5a" fill="#233f5a" stroke-linejoin="round" stroke-width="2" stroke-dasharray="5 4" fill-opacity="0"/>
+<path d="M171 58h34" stroke="#233f5a" stroke-width="2" stroke-dasharray="5 4" fill-opacity="0"/>
+<text x="212" y="64" text-anchor="start" fill="#233f5a" font-weight="bold">Compiled (100%)</text>
+<g transform="translate(260.00,190.00)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<g transform="translate(329.42,215.27)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<g transform="translate(366.36,279.25)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<g transform="translate(353.53,352.00)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<g transform="translate(296.94,399.49)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<g transform="translate(223.06,399.49)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<g transform="translate(166.47,352.00)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<g transform="translate(153.64,279.25)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<g transform="translate(190.58,215.27)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<g transform="translate(188,58)"><rect x="-3" y="-3" width="6" height="6" fill="#233f5a"/></g>
+<polygon points="260.00,184.30 330.23,214.31 366.68,279.19 275.73,307.08 265.28,312.52 223.48,398.33 221.98,319.95 231.36,292.95 193.80,219.11" stroke="#006c63" fill="#006c63" stroke-linejoin="round" stroke-width="3" fill-opacity=".13"/>
+<path d="M375 58h34" stroke="#006c63" stroke-width="3" fill-opacity=".13"/>
+<text x="416" y="64" text-anchor="start" fill="#006c63" font-weight="bold">Rewrite</text>
+<g transform="translate(260.00,184.30)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<g transform="translate(330.23,214.31)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<g transform="translate(366.68,279.19)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<g transform="translate(275.73,307.08)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<g transform="translate(265.28,312.52)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<g transform="translate(223.48,398.33)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<g transform="translate(221.98,319.95)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<g transform="translate(231.36,292.95)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<g transform="translate(193.80,219.11)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<g transform="translate(392,58)"><path d="M0 -6 L6 5 H-6Z" fill="#006c63" stroke="white" stroke-width="1.3"/></g>
+<text x="260" y="104" font-weight="bold">Qwen3-8B</text>
+<text x="260" y="123" fill="#475f76">Full B</text>
+<text x="256" y="144" text-anchor="end" fill="#395e87">100.0%</text>
+<text x="264" y="144" text-anchor="start" fill="#006c63" font-weight="bold">105.3%</text>
+<text x="404" y="139" font-weight="bold">Qwen3-8B</text>
+<text x="404" y="158" fill="#475f76">Full L</text>
+<text x="400" y="179" text-anchor="end" fill="#395e87">100.0%</text>
+<text x="408" y="179" text-anchor="start" fill="#006c63" font-weight="bold">101.2%</text>
+<text x="450" y="227" font-weight="bold">Qwen3-8B</text>
+<text x="450" y="246" fill="#475f76">LoRA R</text>
+<text x="446" y="267" text-anchor="end" fill="#395e87">100.2%</text>
+<text x="454" y="267" text-anchor="start" fill="#006c63" font-weight="bold">100.3%</text>
+<text x="450" y="360" font-weight="bold">DINOv2-B/14</text>
+<text x="450" y="379" fill="#475f76">Strict</text>
+<text x="446" y="400" text-anchor="end" fill="#395e87">100.0%</text>
+<text x="454" y="400" text-anchor="start" fill="#006c63" font-weight="bold">16.8%</text>
+<text x="344" y="450" font-weight="bold">DINOv2-B/14</text>
+<text x="344" y="469" fill="#475f76">Mixed</text>
+<text x="340" y="490" text-anchor="end" fill="#395e87">100.0%</text>
+<text x="348" y="490" text-anchor="start" fill="#006c63" font-weight="bold">14.3%</text>
+<text x="176" y="450" font-weight="bold">SAM 3</text>
+<text x="176" y="469" fill="#475f76">Masks</text>
+<text x="172" y="490" text-anchor="end" fill="#395e87">103.7%</text>
+<text x="180" y="490" text-anchor="start" fill="#006c63" font-weight="bold">98.9%</text>
+<text x="70" y="360" font-weight="bold">Wan2.1-1.3B</text>
+<text x="70" y="379" fill="#475f76">49f · B2</text>
+<text x="66" y="400" text-anchor="end" fill="#395e87">110.5%</text>
+<text x="74" y="400" text-anchor="start" fill="#006c63" font-weight="bold">40.7%</text>
+<text x="70" y="227" font-weight="bold">SmolVLA</text>
+<text x="70" y="246" fill="#475f76">B144</text>
+<text x="66" y="267" text-anchor="end" fill="#395e87">100.0%</text>
+<text x="74" y="267" text-anchor="start" fill="#006c63" font-weight="bold">26.9%</text>
+<text x="116" y="139" font-weight="bold">DiT-XL/2</text>
+<text x="116" y="158" fill="#475f76">BF16 · B2</text>
+<text x="112" y="179" text-anchor="end" fill="#395e87">99.9%</text>
+<text x="120" y="179" text-anchor="start" fill="#006c63" font-weight="bold">95.4%</text>
+</g>
+</svg>
