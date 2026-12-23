@@ -4,17 +4,17 @@ Full-parameter and LoRA updates follow the MS-SWIFT recipe. Each update accumula
 
 **Baseline** · [Recipe](../../experiments/qwen3-8b/p1-20261221/recipe.py), [update](../../experiments/qwen3-8b/p1-20261221/update.py)
 
-**Rewrite** · [Tape](../../experiments/qwen3-8b/p1-stream-20261221/tape.py), [long sequences](../../experiments/qwen3-8b/p1-lattice-20261221/long.py), [LoRA offload](../../experiments/qwen3-8b/p1-memory-20261222/offload.py). Regional or linear-only compilation varies by input.
+**Rewrite** · [Short inputs](../../experiments/qwen3-8b/p1-history-20261221/route.py), [LoRA replay](../../experiments/qwen3-8b/p1-stream-20261221/tape.py), [long sequences](../../experiments/qwen3-8b/p1-lattice-20261221/long.py), [LoRA offload](../../experiments/qwen3-8b/p1-memory-20261222/offload.py). Regional or linear-only compilation varies by input.
 
 ## Reproduce one configuration
 
 Use Python 3.10 and one RTX A6000. Run from the repository root with a new output directory. The measured initialization is `official`.
 
-Larger full-parameter updates and LoRA offload also use host memory.
+Full B and L use host memory and run without CUDA Graph replay. B starts with zero AdamW moments and tracks input rows from the first update. LoRA R uses two different batches with the same length profile. All nine lengths hit the capture cache on step two. The speedup excludes graph capture. LoRA M tests mixed lengths without replay.
 
 ```bash
 python -m pip install -r environments/qwen3-8b.txt
-CUDA_VISIBLE_DEVICES=0 python -B reproduce.py qwen3-full-L --out runs/qwen3-full-L
+CUDA_VISIBLE_DEVICES=0 python -B reproduce.py qwen3-full-B --out runs/qwen3-full-B
 ```
 
 Replace the case ID and output directory to run another row. The E, C and R links open the three source files.
@@ -57,6 +57,6 @@ Reference `32/64` · 2 updates per trajectory · 1 trajectory. Lower values indi
 
 ## Validation
 
-[Validation records](validation.json) link all 11 cases to their measurement records. There are 6 independent E/C/R program checks covering 4 cases. The table includes 11 matched C/R timings.
+[Validation records](validation.json) link all 11 cases to their measurement records. There are 7 independent E/C/R program checks covering 5 cases. The table includes 11 matched C/R timings.
 
 [All models](../../README.md) · [Full precision](../../matrix.csv) · [Validation coverage](../../VALIDATION.md)

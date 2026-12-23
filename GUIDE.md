@@ -59,6 +59,8 @@ The default runner uses the sampling windows below. Peak memory is the maximum a
 | SmolVLA | Two rounds of four timed updates | Median of eight times |
 | DiT | Steps 5–7 after four warmups per group. E uses four groups and C/R use eight each. XL/2 BF16 256² B2 uses twelve for each program. | Median of group means |
 
+For [Qwen3-8B](results/qwen3-8b/README.md), each batch accumulates 16 sequences. The featured full-tuning cases `qwen3-full-B` and `qwen3-full-L` time 1,142 and 29,037 tokens respectively without replay. In `qwen3-lora-R`, both batches have 699 tokens. The sequences and supervision change, while all nine lengths hit the CUDA Graph cache on step two. The reported time excludes capture. Run `qwen3-lora-M` for the mixed-length comparison without replay.
+
 Use the default runner for SAM 3. It runs separate seven-step audits for E, C and R and checks their losses against the timing runs. For a direct three-program SAM 3 smoke test, pass `--quick` to all three sources. Quick runs include the audit and omit the speedup. Other quick runs may shorten the sampling window. Use only full runs for performance comparisons.
 
 - **Time** is wall-clock milliseconds per training update. Compilation caches and allocator state can affect reruns.

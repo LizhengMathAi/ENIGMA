@@ -125,6 +125,7 @@ def main():
         rows = list(csv.DictReader(f))
     cases = {r["case"] for r in rows}
     assert len(rows) == len(cases) == 85
+    assert sum(r["featured"] == "True" for r in rows) == 9
     assert {p.name for p in (ROOT / "cases").iterdir() if p.is_dir()} == cases
     families = {p.stem for p in (ROOT / "environments").glob("*.txt")}
     assert len(families) == 6
@@ -141,7 +142,7 @@ def main():
     assert set(receipts) == cases
     pairs = sum(verify_case(r, receipts[r["case"]], args.help_all) for r in rows)
     checks = [e["program_checks"] for e in receipts.values()]
-    assert (pairs, sum(map(len, checks)), sum(map(bool, checks))) == (250, 33, 25)
+    assert (pairs, sum(map(len, checks)), sum(map(bool, checks))) == (250, 34, 26)
     print(
         f"Verified {len(rows)} configurations, {len(rows) * 3} programs, {pairs} time/peak pairs, {len(rows) * 3} weight errors and {sum(map(len, checks))} independent run groups."
     )

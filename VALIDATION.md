@@ -4,7 +4,7 @@ The [measurement table](matrix.csv) covers 85 configurations on a single RTX A60
 
 | Model | Cases | C/R timings | Cases checked | E/C/R checks | R weight RMSE vs C (lower / equal / higher) |
 |---|---:|---:|---:|---:|---:|
-| [Qwen3-8B](results/qwen3-8b/README.md) | 11 | 11 | 4 | [6](results/qwen3-8b/validation.json) | 0 / 11 / 0 |
+| [Qwen3-8B](results/qwen3-8b/README.md) | 11 | 11 | 5 | [7](results/qwen3-8b/validation.json) | 0 / 11 / 0 |
 | [DINOv2-B/14](results/dinov2/README.md) | 10 | 10 | 6 | [8](results/dinov2/validation.json) | 1 / 0 / 9 |
 | [SAM 3](results/sam3/README.md) | 2 | 2 | 2 | [4](results/sam3/validation.json) | 0 / 2 / 0 |
 | [Wan2.1-1.3B](results/wan/README.md) | 10 | 8 | 3 | [4](results/wan/validation.json) | 1 / 8 / 1 |
@@ -14,7 +14,7 @@ The [measurement table](matrix.csv) covers 85 configurations on a single RTX A60
 ## What the checks cover
 
 - **Measurements.** The Hub includes 250 completed time and peak-allocation pairs. Five Wan baseline runs exceeded device capacity. Separate staged measurements supply their weight errors. DiT has matched C/R timings and separate eager timings.
-- **Independent runs.** Each of the 33 checks runs all three entry points for one case and initialization. They cover 25 distinct configurations, including all nine featured cases with their measured initialization. Use quick checks to test execution. Their timings can include audit work.
+- **Independent runs.** Each of the 34 checks runs all three entry points for one case and initialization. They cover 26 distinct configurations, including all nine featured cases with their measured initialization. Use quick checks to test execution. Their timings can include audit work.
 - **Numerical agreement.** The counts compare unrounded weight RMSE against the same reference. Equal RMSE does not imply identical tensors. Each model page specifies the update count, reference arithmetic and additional checks where available.
 
 ## Verify the records
