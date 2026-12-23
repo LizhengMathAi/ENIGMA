@@ -1,17 +1,37 @@
 ---
+license: mit
 tags:
   - training
   - pytorch
   - triton
   - benchmarking
+  - training-acceleration
 ---
-# ENIGMA
+<h1 align="center">ENIGMA</h1>
 
-**E**quivalent but **N**on-**I**somorphic Computational **G**raphs for **M**odel Training **A**cceleration
+<p align="center">
+  <strong>Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration</strong><br>
+  <em>LLM-Guided Optimization of Step Time, Peak Memory, and Numerical Error</em>
+</p>
 
-Measure one training update on a single NVIDIA RTX A6000. Each model page includes the environment, a runnable example, the measured configurations and the numerical checks. The three programs for each configuration run independently on the same preprocessed inputs.
+<p align="center">
+  Zheng Li &nbsp; · &nbsp; Jerry Cheng &nbsp; · &nbsp; Huanying Helen Gu<br>
+  Department of Computer Science, New York Institute of Technology
+</p>
 
-[GitHub](https://github.com/LizhengMathAi/ENIGMA) · [Hugging Face](https://huggingface.co/UniversalAlgorithmic/ENIGMA) · [Setup](GUIDE.md) · [Validation](VALIDATION.md) · [All measurements](matrix.csv)
+<p align="center">
+  <a href="https://github.com/LizhengMathAi/ENIGMA/blob/main/GUIDE.md"><img alt="Reproduce a training step" src="https://img.shields.io/badge/Reproduce-a_training_step-0969da?style=flat-square"></a>
+  <a href="https://github.com/LizhengMathAi/ENIGMA"><img alt="GitHub source code" src="https://img.shields.io/badge/GitHub-Code-24292f?style=flat-square&amp;logo=github"></a>
+  <a href="https://huggingface.co/UniversalAlgorithmic/ENIGMA/tree/main"><img alt="Hugging Face inputs and evidence" src="https://img.shields.io/badge/Hugging_Face-Inputs_%26_evidence-ffd21e?style=flat-square&amp;logo=huggingface"></a>
+  <a href="https://github.com/LizhengMathAi/ENIGMA/blob/main/matrix.csv"><img alt="Browse all 85 configurations" src="https://img.shields.io/badge/Results-85_cases-087f75?style=flat-square"></a>
+  <a href="https://github.com/LizhengMathAi/ENIGMA/blob/main/THIRD_PARTY_NOTICES.md"><img alt="MIT for ENIGMA code and third-party terms" src="https://img.shields.io/badge/ENIGMA_code-MIT-5850a1?style=flat-square"></a>
+</p>
+
+**How much faster can a training step run if we change the computation graph?** ENIGMA treats the entire update as one mathematical expression, from the preprocessed batch and current state to the next weights, optimizer moments and other persistent state. Ten claims guide an LLM in finding equivalent graphs that change how operations are combined, ordered and stored.
+
+On one **RTX A6000**, the rewrites achieved a **1.408× median speedup** over compiled baselines across 83 matched comparisons. Peak GPU allocation fell in 55 of them. Two more [Wan workloads](results/wan/README.md) fit only after rewriting.
+
+This paper companion provides three runnable programs per case across six model families. [Run a case](GUIDE.md) · [Check numerical agreement](VALIDATION.md) · [Browse the measurements](matrix.csv) · [View the time and memory plots](https://huggingface.co/UniversalAlgorithmic/ENIGMA/blob/main/evidence/px-time-memory.pdf)
 
 ## Featured results
 
@@ -29,15 +49,59 @@ Measure one training update on a single NVIDIA RTX A6000. Each model page includ
 | [SmolVLA](results/smolvla/README.md) | Expert and projections | 3 × 256² → 512² | 144 | 2,720.16 → 2,501.54 → 1,398.03 | **1.789×** | 41.838 → 41.838 → 11.267 |
 | [DiT-XL/2](results/dit/README.md) | Full BF16 | 256² | 2 | 94.92 → 84.76 → 54.40 | **1.558×** | 12.612 → 12.623 → 12.037 |
 
-Qwen3-8B times the second update. Full B and L use no replay. [LoRA R](cases/qwen3-lora-R/) uses new sequences whose lengths all match cached CUDA Graphs. Its 5.345× excludes capture time. [LoRA M](cases/qwen3-lora-M/) reaches 1.298× on mixed lengths without replay.
+- **Qwen3-8B** times the second update. Full B and L use host memory without replay. [LoRA R](cases/qwen3-lora-R/) uses new sequences whose lengths all match cached CUDA Graphs. Its 5.345× excludes capture time. [LoRA M](cases/qwen3-lora-M/) reaches 1.298× on mixed lengths without replay.
+- **DINOv2** trains a segmentation head with a frozen encoder. **SAM 3** fine-tunes on individual images. **DiT** uses seeded random weights for the measured runs.
+- **Numerical agreement** depends on the arithmetic path. Each model page reports final trainable-weight RMSE against an independent reference. The short runs measure update cost and error. Convergence was outside the study.
 
 ## Reproduce a result
 
-Open a model page above and run its two commands from the repository root. The [guide](GUIDE.md#interpret-the-measurements) lists the exact timing windows. The default run writes weight and state checks to `comparison.json`. Use `--quick` for a smoke test only. Use a separate Python environment for each model. To inspect a run before installing GPU dependencies, choose a case ID from [matrix.csv](matrix.csv) and print its commands.
+### Inspect the DINOv2 example on CPU
+
+Clone the code and preview the three commands without downloading weights or installing GPU dependencies.
 
 ```bash
+git clone https://github.com/LizhengMathAi/ENIGMA.git
+cd ENIGMA
 python -B verify.py
 python -B reproduce.py dinov2-strict-2048 --out runs/dinov2-strict-2048 --dry-run
 ```
 
-Remove `--dry-run` to prepare the inputs and launch the programs. The run writes per-program outputs and `comparison.json`. Upstream providers supply the model weights. The Hugging Face repository also includes input tensors, measurement records, reference programs and the offline check `python -B evidence/recompute.py`.
+### Measure the update on one GPU
+
+In a fresh Python 3.12 environment with CUDA and `nvcc`, run the following from the repository root.
+
+```bash
+python -m pip install -r environments/dinov2.txt
+CUDA_VISIBLE_DEVICES=0 python -B reproduce.py dinov2-strict-2048 --out runs/dinov2-strict-2048
+```
+
+The runner prepares inputs and runs E, C and R in separate processes on the same data. Read `comparison.json` for timing, peak allocation, weight and state checks. Use `--quick` only for a smoke test. For another case, follow its model page in a separate environment and use a new output directory. The [guide](GUIDE.md#interpret-the-measurements) lists the exact timing windows.
+
+### Verify the reported numbers on CPU
+
+The [Hugging Face snapshot](https://huggingface.co/UniversalAlgorithmic/ENIGMA/tree/main) includes the code, preprocessed input tensors, measurement records and reference programs. With the Hugging Face CLI installed, download the snapshot and recompute the tables offline.
+
+```bash
+hf download UniversalAlgorithmic/ENIGMA --local-dir ENIGMA-hub
+python -B ENIGMA-hub/evidence/recompute.py
+```
+
+Both repositories distribute training programs. Model checkpoints come from upstream providers. SAM 3 requires upstream access approval.
+
+## Citation
+
+If you use ENIGMA in your research, please cite the accompanying preprint. [Machine-readable citation](CITATION.cff)
+
+```bibtex
+@unpublished{li2026enigma,
+  title  = {{ENIGMA}: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration},
+  author = {Li, Zheng and Cheng, Jerry and Gu, Huanying Helen},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://github.com/LizhengMathAi/ENIGMA}
+}
+```
+
+## License
+
+ENIGMA's original code and accompanying documentation use the [MIT License](LICENSE). The bundled DiT implementation uses CC BY-NC 4.0. See [third-party notices](THIRD_PARTY_NOTICES.md) for timm, model access and input provenance. The code license does not extend to third-party materials, datasets or model weights.

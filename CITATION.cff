@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use ENIGMA, please cite the accompanying preprint."
+type: software
+title: "ENIGMA: Training update implementations and benchmarks"
+authors:
+  - family-names: Li
+    given-names: Zheng
+  - family-names: Cheng
+    given-names: Jerry
+  - family-names: Gu
+    given-names: Huanying Helen
+repository-code: "https://github.com/LizhengMathAi/ENIGMA"
+url: "https://huggingface.co/UniversalAlgorithmic/ENIGMA"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "ENIGMA: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration"
+  authors:
+    - family-names: Li
+      given-names: Zheng
+    - family-names: Cheng
+      given-names: Jerry
+    - family-names: Gu
+      given-names: Huanying Helen
+  year: 2026
+  status: preprint
+  url: "https://github.com/LizhengMathAi/ENIGMA"
