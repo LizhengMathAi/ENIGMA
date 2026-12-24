@@ -1,5 +1,7 @@
 # Applications
 
+**[Download the Windows x64 offline kit · 11.44 GiB](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip?download=true)** · [SHA-256](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip.sha256?download=true)
+
 Each application has its own setup, device checks and validation procedure. The [paper experiments](../GUIDE.md) remain separate.
 
 | Application | Target | What you can run | Evidence |

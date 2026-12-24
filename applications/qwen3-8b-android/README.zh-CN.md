@@ -2,14 +2,25 @@
 
 手机完成两次连续的 LoRA 参数更新，电脑通过 USB 发送输入并收回更新后的适配器和测量结果。只需要在电脑上运行启动程序，手机无需 root、Python 或 PyTorch。
 
+**[直接下载 Windows x64 离线测试包 · 11.44 GiB](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip?download=true)** · [SHA-256 校验文件](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip.sha256?download=true)
+
+## 在 Pixel 8 真机上运行
+
+1. **电脑端**　请在 Windows x64 上下载压缩包。电脑预留 26 GiB，选择“全部解压”到本地 NTFS 磁盘，打开解压后的 \`ENIGMA-Pixel8\` 文件夹。请保留全部子文件夹，无需另装 Python、ADB 或下载权重。
+2. **手机端**　预留 14 GiB 存储空间。在“设置 → 关于手机”找到“版本号（Build number）”，连续点按七次，必要时输入解锁密码。返回“设置 → 系统 → 开发者选项”，开启“USB 调试”。
+3. **检查连接**　只连接一部 Pixel 8，使用可传输数据的 USB 线，保持手机解锁。双击电脑上的 **Start.cmd**，按 **2**。手机弹出“允许 USB 调试”时，仅对自己的电脑点“允许”。如首次显示未授权，再次打开菜单按 **2**。确认显示手机型号、可用空间和四项原生自测通过。
+4. **开始训练**　再次双击 **Start.cmd**，按 **1**。首次会传输约 11.41 GiB，此后复用校验通过的文件。两步更新均由手机 CPU 完成。可在确认 USB 连接后让手机和电脑断网。保持 USB 连接，避免电脑休眠，等待终端显示报告路径。
+5. **查看结果**　在电脑按下 **Win+R**，输入 \`%USERPROFILE%\ENIGMA-results\`，打开最新目录。检查 \`summary.json\` 里是否有两步结果，更新后的适配器在 \`trim\adapter\\`。待手机冷却后，按 **3** 可做完整对照。按 **4** 清理手机端文件，电脑结果保留。完成后可以关闭 USB 调试。
+
+**找不到手机时**，请先更换数据线、解锁并重新授权。在 Windows 设备管理器查看设备，必要时安装 [Google USB 驱动](https://developer.android.com/studio/run/win-usb)。仅支持 ARM64、4 KiB 内存页的 Pixel 8。若手机过热，请先停止测试，冷却后再继续。
+
+可在下载目录的 PowerShell 中运行下方命令，与上方校验文件核对。
+
+\`\`\`powershell
+Get-FileHash .\ENIGMA-Pixel8-Windows-x64.zip -Algorithm SHA256
+\`\`\`
+
 **当前验证范围**　已在 7,600 MiB 的 Android 14 x86-64 模拟器完成两步更新，训练进程峰值 PSS 从 2.770 GiB 降至 0.969 GiB。两步结束时的完整状态均与基线逐字节一致。Pixel 8 真机的速度、内存和数值结果仍待测试。
-
-## 已有准备好的离线包
-
-1. 把整个文件夹放在 **连接手机的电脑** 上。若使用 Windows 离线压缩包，先完整解压，保留 `payload`、`tools`、`bin` 和 `data` 等目录。远程终端只能直接访问远端主机连接的 USB 设备。
-2. 在手机上预留至少 **14 GiB 存储空间**，开启开发者选项里的 USB 调试，用数据线连接，解锁并同意调试授权。只连接这一部 Pixel 8。测试时保持电脑唤醒，关闭其他高负载应用。需要验证离线运行时可自行断网。
-3. Windows 双击 **Start.cmd**，先选 **2** 检查设备。四项原生自测通过后，再次打开并选 **1**。首次会传输 11.41 GiB，以后会核验并复用已传好的文件。运行时请保持 USB 连接。
-4. 终端会显示两步进度和结果目录。查看 `summary.json` 与 `trim/adapter/`。若要核验严格一致性，待手机冷却后再选 **3**。选 **4** 可以清除本应用放在手机上的文件，电脑端结果保留。
 
 | Windows 菜单 | 终端命令 | 用途 |
 | --- | --- | --- |
@@ -18,7 +29,7 @@
 | 3 | `python3 -B run.py compare` | 依次运行 plain 和 trim，各两步，并比较每一步的完整状态 |
 | 4 | `python3 -B run.py clean` | 清理手机端输入、程序和验证文件 |
 
-## 从公开仓库准备
+## 可选：从源码准备
 
 在 Linux 或 WSL 的应用目录中运行下面两条命令。准备阶段需要 Python 3.10 以上、带 OpenMP 的 GCC 和约 32 GiB 可用磁盘。安装 [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) 并让连接手机的电脑能运行 `adb`。通过 Hugging Face 克隆时请拉取 Git LFS 实际内容。
 
@@ -27,7 +38,7 @@ python3 -m pip install numpy==2.1.2 huggingface_hub==1.11.0
 python3 -B run.py prepare --payload ./payload
 ```
 
-已有固定版本的原始五个分片时，加上 `--model /path/to/Qwen3-8B` 即可完全离线准备。程序会核对原始分片和输出的 SHA-256。准备完成后可将整个应用目录连同 `payload` 复制到任意装好 Python 和 ADB 的 Windows 或 Linux 电脑上。公开仓库不包含模型权重或 Windows 工具链。
+已有固定版本的原始五个分片时，加上 `--model /path/to/Qwen3-8B` 即可完全离线准备。程序会核对原始分片和输出的 SHA-256。准备完成后可将整个应用目录连同 `payload` 复制到任意装好 Python 和 ADB 的 Windows 或 Linux 电脑上。GitHub 源码目录不包含权重和 Windows 工具链。上方的 Hugging Face 离线包已包含运行所需文件。
 
 ## 如何判断结果
 

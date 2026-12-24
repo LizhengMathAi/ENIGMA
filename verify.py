@@ -18,7 +18,12 @@ ROOT = Path(__file__).resolve().parent
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # The optional Windows offline archive is larger than 11 GiB.
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        while block := stream.read(4 << 20):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def inventory():

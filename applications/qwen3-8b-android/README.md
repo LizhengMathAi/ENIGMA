@@ -4,11 +4,31 @@ Run **two consecutive offline training updates** on the phone and take home a Lo
 
 [中文快速开始](README.zh-CN.md) · [Check the reference run](data/emulator.json) · [Inspect the implementation](native/trim/main.cpp)
 
+## Run on your Pixel 8
+
+**[Download the Windows x64 offline kit · 11.44 GiB](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip?download=true)** · [SHA-256](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip.sha256?download=true)
+
+The ZIP includes the launcher, portable Python, ADB, the ARM64 programs, both input batches and all frozen BF16 weights in lossless form. No model download, login or compilation is needed after extraction. You can disconnect both devices from the network once USB works.
+
+1. **Prepare the PC.** Download on Windows x64. Keep at least 26 GiB free if you keep both the ZIP and extracted copy. Use **Extract All** to a short local path such as \`C:\ENIGMA\` on NTFS. Open the extracted **ENIGMA-Pixel8** folder. Keep all subfolders together.
+2. **Prepare the phone.** Use a Pixel 8 with at least 14 GiB of free storage. Open **Settings → About phone → Build number**, tap seven times and enter the device PIN if requested. In **Settings → System → Developer options**, enable **USB debugging**. [Android instructions](https://developer.android.com/studio/debug/dev-options)
+3. **Check USB.** Connect this phone alone using a data cable. Unlock it. Double-click **Start.cmd** and choose **2**. Accept the debugging prompt only on your own computer. If the first check says *unauthorized*, reopen the menu and repeat **2**. Expect the Pixel model, free storage and four successful native checks.
+4. **Train.** Open **Start.cmd** again and choose **1**. The first transfer is 11.41 GiB. Later runs reuse verified data. Keep USB connected and the PC awake until the report path is printed. Training runs on the Pixel CPU. Android needs no app installation or root.
+5. **See the update.** Press **Win+R**, enter \`%USERPROFILE%\ENIGMA-results\` and open the newest folder. Check \`summary.json\` for two steps and \`trim\adapter\\` for the updated FP32 adapter. **3** runs the baseline and ENIGMA on the same phone. Look for \`"matched": true\` under \`strict_comparison\`. **4** frees the phone storage and retains the PC results. Turn off USB debugging when done.
+
+**If the phone is missing**, try a data cable, unlock the phone and reconnect. Check Device Manager and install the [Google USB driver](https://developer.android.com/studio/run/win-usb) if needed. Use a 4 KiB page configuration. A Pixel 8 Pro, a 16 KiB configuration or an emulator will fail the device check. If the phone gets too warm, stop and let it cool before repeating. For a paired comparison, close other apps and start with a cool device.
+
+To verify the ZIP before extraction, compare the following PowerShell output with the linked SHA-256 file.
+
+~~~powershell
+Get-FileHash .\ENIGMA-Pixel8-Windows-x64.zip -Algorithm SHA256
+~~~
+
 **Validation status** — A 7,600 MiB Android 14 x86-64 emulator completed both updates. The ARM64 build is ready for a physical Pixel 8 test. Its time, memory, storage traffic and agreement on the phone remain unmeasured.
 
 ![Baseline and ENIGMA on a 7,600 MiB Android emulator. Peak process PSS falls from 2.770 to 0.969 GiB while two updates take 354.50 and 245.73 seconds respectively.](comparison.png)
 
-## Quick start
+## Build your own kit or use the command line
 
 Run the commands below from this directory on the **computer connected to the phone**. For a prepared kit with a *payload* directory, skip step 1.
 
@@ -27,7 +47,7 @@ Already have the [pinned Qwen3-8B snapshot](https://huggingface.co/Qwen/Qwen3-8B
 python3 -B run.py prepare --model /path/to/Qwen3-8B --payload ./payload
 ~~~
 
-The packer checks each original shard, builds the lossless BF16 layout and verifies all five outputs against the [manifest](data/manifest.json). By default it uses *~/.cache/enigma/qwen3-8b-v1*. For another computer, copy this application and the five files into its *payload/* subdirectory. Use a file system supporting files larger than 10 GB. Keep the payload private. The repository includes the short training plan and ARM64 programs only. When cloning from Hugging Face, fetch LFS objects as well.
+The packer checks each original shard, builds the lossless BF16 layout and verifies all five outputs against the [manifest](data/manifest.json). By default it uses *~/.cache/enigma/qwen3-8b-v1*. For another computer, copy this application and the five files into its *payload/* subdirectory. Use a file system supporting files larger than 10 GB. Keep the payload private. GitHub hosts the code, plan and ARM64 programs. The full ZIP is in the Hub downloads folder. When cloning from Hugging Face, fetch the LFS objects you need.
 
 ### 2. Connect and check
 

@@ -9,9 +9,15 @@ The [MIT License](LICENSE) covers original ENIGMA source code and accompanying s
 | DiT | Copyright © Meta Platforms, Inc. and affiliates. The bundled [models.py](experiments/dit/official-variants-20261215/vendor/DiT/models.py) comes from [facebookresearch/DiT at ed81ce2](https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/models.py). The [source record](experiments/dit/official-variants-20261215/vendor/DiT/SOURCE.json) identifies the original file and checksum. Its [CC BY-NC 4.0 license](experiments/dit/official-variants-20261215/vendor/DiT/LICENSE.txt) restricts use to noncommercial purposes. ENIGMA supplies separate training and measurement programs. |
 | timm 0.9.16 | Ross Wightman and contributors, [PyTorch Image Models](https://github.com/huggingface/pytorch-image-models/tree/v0.9.16). The bundled Python sources include the package's [Apache License 2.0](experiments/dit/official-variants-20261215/vendor/timm_package/timm-0.9.16.dist-info/licenses/LICENSE). Keep the copyright notices and any additional terms in individual source files. |
 
+## Pixel 8 offline kit
+
+The Windows x64 ZIP on Hugging Face contains a lossless repack of [Qwen3-8B at b968826](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218) under [Apache 2.0](https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/LICENSE). ENIGMA changed the storage layout and added a row dictionary. All frozen BF16 values are preserved. The archive includes the original license in QWEN-LICENSE.txt. The two token batches come from the Qwen fixture described below. The adapter is created locally during training.
+
+The archive also includes the Windows embeddable distribution of [CPython 3.13.12](https://www.python.org/downloads/release/python-31312/) with tools/python/LICENSE.txt, and the [Android Debug Bridge](https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/Android.bp) and Windows USB support libraries from Platform-Tools 37.0.0 with tools/platform-tools/NOTICE.txt. These components retain their respective licenses.
+
 ## Models, datasets and inputs
 
-The reproduction programs obtain model weights from upstream providers. Access restrictions and licenses for those downloads still apply. The [Hugging Face snapshot](https://huggingface.co/UniversalAlgorithmic/ENIGMA/tree/main) includes preprocessed inputs for Wan and DiT. Check the relevant source terms before using or redistributing inputs.
+The paper reproduction programs obtain model weights from upstream providers. Access restrictions and licenses for those downloads still apply. The [Hugging Face snapshot](https://huggingface.co/UniversalAlgorithmic/ENIGMA/tree/main) includes preprocessed inputs for Wan and DiT. Check the relevant source terms before using or redistributing inputs.
 
 | Workload | Sources and input preparation |
 | --- | --- |

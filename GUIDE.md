@@ -1,6 +1,6 @@
 # Reproduction guide
 
-For the [Pixel 8 offline LoRA application](applications/qwen3-8b-android/README.md), start with the USB guide in `applications/`. The GPU instructions below cover the paper experiments.
+**Pixel 8 users** can [download the complete Windows x64 kit](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip?download=true) and follow the [physical phone instructions](https://github.com/LizhengMathAi/ENIGMA/tree/main/applications/qwen3-8b-android#run-on-your-pixel-8). The GPU instructions below cover the paper experiments.
 
 ## Select a configuration
 
