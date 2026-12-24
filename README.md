@@ -12,20 +12,8 @@
 
 ## News
 
-- **2026-12-24** 📱 **[Run two offline Qwen3-8B LoRA updates on your Pixel 8](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip?download=true)**. Our first major update includes a Windows launcher, the original BF16 weights in a lossless format, and an independent baseline. [Source and measurements](https://github.com/LizhengMathAi/ENIGMA/tree/main/applications/qwen3-8b-android)
-
-## Try it on a real Pixel 8
-
-**[Download the Windows x64 offline kit · 11.44 GiB](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip?download=true)** · [SHA-256](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip.sha256?download=true) · [中文操作指南](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.zh-CN.md)
-
-1. **On Windows**, extract the entire ZIP to a local NTFS drive. Allow 26 GiB for the ZIP, extracted files and results. Python, ADB and all training inputs are included.
-2. **On the Pixel 8**, free 14 GiB of storage. In **Settings → About phone**, tap **Build number** seven times. Open **Settings → System → Developer options** and enable **USB debugging**.
-3. **Connect by USB** with a data cable. Unlock the phone, open **Start.cmd** on the PC and select **2**. Allow debugging on the phone for this computer. If authorization interrupted the check, run it again.
-4. **Train on the phone.** Reopen **Start.cmd** and choose **1**. Keep the cable connected during both updates. Open `%USERPROFILE%\ENIGMA-results` on Windows for `summary.json` and the trained adapter in `trim\adapter`. Choose **3** for a same-phone baseline comparison or **4** to remove the phone files.
-
-The Pixel CPU runs the full training update. The PC transfers inputs and retrieves results. [Detailed phone guide and troubleshooting](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.md#run-on-your-pixel-8)
-
-**Reference result** — Peak process PSS fell from 2.770 to **0.969 GiB** (−65.0%) with byte-identical state after both updates on a 7,600 MiB Android emulator. Physical Pixel 8 measurements are pending.
+- **2026-12-24** 📱 **Try Qwen3-8B LoRA on your Pixel 8.** Connect via USB and open `Start.cmd` to run two offline updates.<br>
+  [Download for Windows x64 (11.44 GiB)](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip?download=true) · [SHA-256](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip.sha256?download=true) · [Setup guide](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.md#run-on-your-pixel-8) · [中文指南](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.zh-CN.md)
 
 ## Overview
 
