@@ -5,6 +5,11 @@
   <em>LLM-Guided Optimization of Step Time, Peak Memory, and Numerical Error</em>
 </p>
 
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.38482"><strong>arXiv:2612.38482</strong></a> ·
+  <a href="https://arxiv.org/pdf/2612.38482">Read the paper (PDF)</a>
+</p>
+
 **We built ENIGMA to help university students and researchers run large-model experiments that would otherwise exceed their GPU memory or compute budgets.**
 
 How much faster can a training step run if we change the computation graph? ENIGMA treats the entire update as one mathematical expression, from the preprocessed batch and current state to the next weights, optimizer moments and other persistent state.
@@ -79,14 +84,18 @@ Both repositories distribute training programs. Model checkpoints come from upst
 
 ## Citation
 
-If you use ENIGMA in your research, please cite our paper. [Machine-readable citation](CITATION.cff)
+If you use ENIGMA in your research, please cite our [paper](https://doi.org/10.48550/arXiv.2612.38482). [Machine-readable citation](CITATION.cff)
 
 ```bibtex
 @misc{Li_ENIGMA_Equivalent_but_2026,
-author = {Li, Zheng and Cheng, Jerry and Gu, Huanying Helen},
-title = {{ENIGMA: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration}},
-url = {https://github.com/LizhengMathAi/ENIGMA},
-year = {2026}
+  title         = {{ENIGMA: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration -- LLM-Guided Optimization of Step Time, Peak Memory, and Numerical Error}},
+  author        = {Li, Zheng and Cheng, Jerry and Gu, Huanying Helen},
+  year          = {2026},
+  eprint        = {2612.38482},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2612.38482},
+  url           = {https://arxiv.org/abs/2612.38482}
 }
 ```
 
