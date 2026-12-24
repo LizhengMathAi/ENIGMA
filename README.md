@@ -10,6 +10,12 @@
   <a href="https://arxiv.org/pdf/2612.38482">Read the paper (PDF)</a>
 </p>
 
+## News
+
+- **2026-12-24** 📱 **[Our first major update brings Qwen3-8B LoRA to Android](https://github.com/LizhengMathAi/ENIGMA/tree/main/applications/qwen3-8b-android)**. Two offline updates with the original BF16 weights reached **0.969 GiB peak process PSS**, down **65.0%** from 2.770 GiB, with byte-identical training states after both steps. These measurements come from a **7,600 MiB Android emulator**. The [Pixel 8 test kit](https://huggingface.co/UniversalAlgorithmic/ENIGMA/tree/main/applications/qwen3-8b-android) is ready for hardware validation.
+
+## Overview
+
 **We built ENIGMA to help university students and researchers run large-model experiments that would otherwise exceed their GPU memory or compute budgets.**
 
 How much faster can a training step run if we change the computation graph? ENIGMA treats the entire update as one mathematical expression, from the preprocessed batch and current state to the next weights, optimizer moments and other persistent state.

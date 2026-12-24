@@ -1,5 +1,7 @@
 # Reproduction guide
 
+For the [Pixel 8 offline LoRA application](applications/qwen3-8b-android/README.md), start with the USB guide in `applications/`. The GPU instructions below cover the paper experiments.
+
 ## Select a configuration
 
 Choose a model in [the results table](README.md) and open its page. Each page links to the environment, all three source files for each case and the validation data. [matrix.csv](matrix.csv) contains the full-precision measurements. The `case` column is the command-line ID.
