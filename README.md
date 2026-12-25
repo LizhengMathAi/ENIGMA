@@ -12,8 +12,7 @@
 
 ## News
 
-- **2026-12-24** 📱 **Try Qwen3-8B LoRA on your Pixel 8.** Connect via USB and open `Start.cmd` to run two offline updates.<br>
-  [Download for Windows x64 (11.44 GiB)](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip?download=true) · [SHA-256](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip.sha256?download=true) · [Setup guide](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.md#run-on-your-pixel-8) · [中文指南](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.zh-CN.md)
+- **2026-12-25** 📱 **ENIGMA for Android** · Run two offline Qwen3-8B LoRA updates on a Pixel 8. [Download APK](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/applications/qwen3-8b-android/ENIGMA-Pixel8.apk?download=true) · [SHA-256](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/applications/qwen3-8b-android/ENIGMA-Pixel8.apk.sha256?download=true) · [Phone guide](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.md#run-on-your-pixel-8)
 
 ## Overview
 

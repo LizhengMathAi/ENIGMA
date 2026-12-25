@@ -1,6 +1,6 @@
 # Reproduction guide
 
-**Pixel 8 users** can [download the complete Windows x64 kit](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/downloads/ENIGMA-Pixel8-Windows-x64.zip?download=true) and follow the [physical phone instructions](https://github.com/LizhengMathAi/ENIGMA/tree/main/applications/qwen3-8b-android#run-on-your-pixel-8). The GPU instructions below cover the paper experiments.
+**On a Pixel 8** · [Download the Android app](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/applications/qwen3-8b-android/ENIGMA-Pixel8.apk?download=true) and follow the [phone guide](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.md#run-on-your-pixel-8). The GPU instructions below cover the paper experiments.
 
 ## Select a configuration
 

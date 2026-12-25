@@ -9,7 +9,9 @@ The [MIT License](LICENSE) covers original ENIGMA source code and accompanying s
 | DiT | Copyright © Meta Platforms, Inc. and affiliates. The bundled [models.py](experiments/dit/official-variants-20261215/vendor/DiT/models.py) comes from [facebookresearch/DiT at ed81ce2](https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/models.py). The [source record](experiments/dit/official-variants-20261215/vendor/DiT/SOURCE.json) identifies the original file and checksum. Its [CC BY-NC 4.0 license](experiments/dit/official-variants-20261215/vendor/DiT/LICENSE.txt) restricts use to noncommercial purposes. ENIGMA supplies separate training and measurement programs. |
 | timm 0.9.16 | Ross Wightman and contributors, [PyTorch Image Models](https://github.com/huggingface/pytorch-image-models/tree/v0.9.16). The bundled Python sources include the package's [Apache License 2.0](experiments/dit/official-variants-20261215/vendor/timm_package/timm-0.9.16.dist-info/licenses/LICENSE). Keep the copyright notices and any additional terms in individual source files. |
 
-## Pixel 8 offline kit
+## Pixel 8 Android app and offline kit
+
+The APK includes the ENIGMA training code, its MIT license and the [Qwen license](applications/qwen3-8b-android/android/licenses/QWEN-LICENSE.txt). The app fetches or imports the five training files from the versioned archive described below. No Windows software is installed on the phone.
 
 The Windows x64 ZIP on Hugging Face contains a lossless repack of [Qwen3-8B at b968826](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218) under [Apache 2.0](https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/LICENSE). ENIGMA changed the storage layout and added a row dictionary. All frozen BF16 values are preserved. The archive includes the original license in QWEN-LICENSE.txt. The two token batches come from the Qwen fixture described below. The adapter is created locally during training.
 
