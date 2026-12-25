@@ -8,6 +8,10 @@ Screens below show the Android 14 emulator. The steps are for a physical Pixel 8
 
 ## Run on your Pixel 8
 
+**Earlier native benchmark** · Two offline updates on the Android 14 emulator gave a **1.44× speedup** and **65.0% lower peak PSS**. [Native run data](data/emulator.json) · [APK benchmark](#android-app-measurements)
+
+![Baseline and ENIGMA on the Android emulator. Two updates took 354.50 s and 245.73 s respectively. Peak PSS fell from 2.770 to 0.969 GiB, with byte-identical states after both steps.](comparison.png)
+
 ### 1. Install and set up the model
 
 Open the [signed APK](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/applications/qwen3-8b-android/ENIGMA-Pixel8.apk?download=true) on your Pixel 8. If prompted, temporarily allow your browser or file manager to install the app. Revoke that setting after installation. This build targets ARM64, Android 11 or newer and 4 KiB memory pages. The test target is a Pixel 8 with 8 GB of RAM.

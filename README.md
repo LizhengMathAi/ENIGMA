@@ -12,7 +12,7 @@
 
 ## News
 
-- **2026-12-25** 📱 **ENIGMA for Android** · Run two offline Qwen3-8B LoRA updates on a Pixel 8. [Download APK](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/applications/qwen3-8b-android/ENIGMA-Pixel8.apk?download=true) · [SHA-256](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/applications/qwen3-8b-android/ENIGMA-Pixel8.apk.sha256?download=true) · [Phone guide](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.md#run-on-your-pixel-8)
+- **2026-12-25** 📱 **ENIGMA for Android** · Run two offline Qwen3-8B LoRA updates on a Pixel 8. **1.48× speedup · 64.8% lower peak trainer PSS** on the Android emulator. [Download APK](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/applications/qwen3-8b-android/ENIGMA-Pixel8.apk?download=true) · [SHA-256](https://huggingface.co/UniversalAlgorithmic/ENIGMA/resolve/main/applications/qwen3-8b-android/ENIGMA-Pixel8.apk.sha256?download=true) · [Phone guide](https://github.com/LizhengMathAi/ENIGMA/blob/main/applications/qwen3-8b-android/README.md#run-on-your-pixel-8)
 
 ## Overview
 
